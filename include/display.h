@@ -8,10 +8,13 @@
 #ifndef DISPLAY_H_
     #define DISPLAY_H_
     #include "main.h"
+    #include "player.h"
+    #include "arena.h"
 
 status_t display_too_few_arguments(void);
 status_t display_usage(void);
-status_t display_missing_dump_value(void);
-status_t display_invalid_dump_value(void);
+status_t display_player_info(player_t *player);
+status_t display_player(arena_t *arena);
+status_t display_arena_info(arena_t *arena);
 
 #endif /* !DISPLAY_H_ */

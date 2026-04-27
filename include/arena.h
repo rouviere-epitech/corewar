@@ -7,8 +7,7 @@
 
 #ifndef ARENA_H_
     #define ARENA_H_
-
-typedef struct player_s player_t;
+    #include "player.h"
 
 typedef struct arena_s {
     int dump_cycle;
@@ -18,5 +17,7 @@ typedef struct arena_s {
 
 arena_t *arena_create(void);
 void arena_destroy(arena_t *arena);
+player_t *arena_add_player(arena_t *arena, player_t *player);
+status_t arena_player_display(arena_t *arena);
 
 #endif /* !ARENA_H_ */

@@ -18,5 +18,6 @@ int my_strncmp(const char *s1, const char *s2, size_t n);
 char *my_strndup(const char *str, size_t n);
 char *my_strdup(const char *str);
 char *my_strcpy(char *dest, char const *src);
+int my_put_nbr(int nb);
 
 #endif /* !UTILS_H_ */

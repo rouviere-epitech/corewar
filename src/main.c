@@ -10,6 +10,25 @@
 #include "display.h"
 #include "parser.h"
 
+static status_t init_game(int ac, char **av)
+{
+    arena_t *arena = NULL;
+
+    arena = arena_create();
+    if (arena == NULL)
+        return ERROR;
+    if (parse_data(ac, av, arena) != SUCCESS) {
+        arena_destroy(arena);
+        return ERROR;
+    }
+    if (display_arena_info(arena) != SUCCESS) {
+        arena_destroy(arena);
+        return ERROR;
+    }
+    arena_destroy(arena);
+    return SUCCESS;
+}
+
 status_t main(int ac, char **av)
 {
     if (ac < 2) {
@@ -22,7 +41,7 @@ status_t main(int ac, char **av)
             return ERROR;
         return SUCCESS;
     }
-    if (parse_data(ac, av) != SUCCESS)
+    if (init_game(ac, av) != SUCCESS)
         return ERROR;
     return SUCCESS;
 }

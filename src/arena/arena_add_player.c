@@ -10,7 +10,7 @@
 #include "main.h"
 #include <stdlib.h>
 
-player_t *player_add(arena_t *arena, player_t *player)
+player_t *arena_add_player(arena_t *arena, player_t *player)
 {
     player_t **tmp = realloc(arena->player,
         sizeof(player_t *) * (arena->nb_players + 1));

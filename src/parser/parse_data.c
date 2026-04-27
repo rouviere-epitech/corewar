@@ -17,8 +17,6 @@ static status_t parse_dump(parse_ctx_t *ctx, int *i)
 {
     if (*i + 1 >= ctx->ac)
         return ERROR;
-    if (my_atoi(ctx->av[*i + 1]) <= 0)
-        return ERROR;
     ctx->arena->dump_cycle = my_atoi(ctx->av[*i + 1]);
     *i += 2;
     return SUCCESS;
@@ -44,10 +42,13 @@ static status_t parse_load_adress(parse_ctx_t *ctx, int *i)
 
 static status_t parse_file(parse_ctx_t *ctx, int *i)
 {
-    ctx->current->filename = ctx->av[*i];
-    if (player_add(ctx->arena, ctx->current) == NULL)
+    ctx->current->filename = my_strdup(ctx->av[*i]);
+    if (ctx->current->filename == NULL)
+        return ERROR;
+    if (arena_add_player(ctx->arena, ctx->current) == NULL)
         return ERROR;
     ctx->current = player_create();
+    ctx->current->number = ctx->arena->nb_players;
     if (ctx->current == NULL)
         return ERROR;
     *i += 1;
@@ -65,11 +66,14 @@ static status_t parse_loop(parse_ctx_t *ctx, int *i)
     return parse_file(ctx, i);
 }
 
-status_t parse_data(int ac, char **av)
+status_t parse_data(int ac, char **av, arena_t *arena)
 {
-    parse_ctx_t *ctx = parse_ctx_create(ac, av);
+    parse_ctx_t *ctx = NULL;
     int i = 1;
 
+    if (arena == NULL)
+        return ERROR;
+    ctx = parse_ctx_create(ac, av, arena);
     if (ctx == NULL)
         return ERROR;
     while (i < ctx->ac) {

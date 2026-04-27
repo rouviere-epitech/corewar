@@ -9,20 +9,18 @@
 #include "arena.h"
 #include <stdlib.h>
 
-parse_ctx_t *parse_ctx_create(int ac, char **av)
+parse_ctx_t *parse_ctx_create(int ac, char **av, arena_t *arena)
 {
-    parse_ctx_t *ctx = malloc(sizeof(parse_ctx_t));
+    parse_ctx_t *ctx = NULL;
 
+    if (arena == NULL)
+        return NULL;
+    ctx = malloc(sizeof(parse_ctx_t));
     if (ctx == NULL)
         return NULL;
-    ctx->arena = arena_create();
-    if (ctx->arena == NULL) {
-        free(ctx);
-        return NULL;
-    }
+    ctx->arena = arena;
     ctx->current = player_create();
     if (ctx->current == NULL) {
-        arena_destroy(ctx->arena);
         free(ctx);
         return NULL;
     }

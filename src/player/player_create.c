@@ -8,7 +8,7 @@
 #include <stdlib.h>
 #include "player.h"
 
-player_t *player_create(void)
+player_t *player_create()
 {
     player_t *player = malloc(sizeof(player_t));
 
@@ -17,5 +17,6 @@ player_t *player_create(void)
     player->number = 0;
     player->load_address = -1;
     player->filename = NULL;
+    player->size = 0;
     return player;
 }
