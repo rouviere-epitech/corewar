@@ -7,9 +7,11 @@
 
 #ifndef DISPLAY_H_
     #define DISPLAY_H_
-    #include "utils/utils.h"
+    #include "main.h"
 
 status_t display_too_few_arguments(void);
 status_t display_usage(void);
+status_t display_missing_dump_value(void);
+status_t display_invalid_dump_value(void);
 
 #endif /* !DISPLAY_H_ */

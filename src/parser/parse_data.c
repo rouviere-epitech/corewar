@@ -1,0 +1,85 @@
+/*
+** EPITECH PROJECT, 2026
+** G-CPE-200-MPL-2-1-corewar-2
+** File description:
+** parse_data
+*/
+
+#include "arena.h"
+#include "player.h"
+#include "utils/utils.h"
+#include "display.h"
+#include "main.h"
+#include "parser.h"
+#include <stdlib.h>
+
+static status_t parse_dump(parse_ctx_t *ctx, int *i)
+{
+    if (*i + 1 >= ctx->ac)
+        return ERROR;
+    if (my_atoi(ctx->av[*i + 1]) <= 0)
+        return ERROR;
+    ctx->arena->dump_cycle = my_atoi(ctx->av[*i + 1]);
+    *i += 2;
+    return SUCCESS;
+}
+
+static status_t parse_prog_number(parse_ctx_t *ctx, int *i)
+{
+    if (*i + 1 >= ctx->ac)
+        return ERROR;
+    ctx->current->number = my_atoi(ctx->av[*i + 1]);
+    *i += 2;
+    return SUCCESS;
+}
+
+static status_t parse_load_adress(parse_ctx_t *ctx, int *i)
+{
+    if (*i + 1 >= ctx->ac)
+        return ERROR;
+    ctx->current->load_address = my_atoi(ctx->av[*i + 1]);
+    *i += 2;
+    return SUCCESS;
+}
+
+static status_t parse_file(parse_ctx_t *ctx, int *i)
+{
+    ctx->current->filename = ctx->av[*i];
+    if (player_add(ctx->arena, ctx->current) == NULL)
+        return ERROR;
+    ctx->current = player_create();
+    if (ctx->current == NULL)
+        return ERROR;
+    *i += 1;
+    return SUCCESS;
+}
+
+static status_t parse_loop(parse_ctx_t *ctx, int *i)
+{
+    if (my_strcmp(ctx->av[*i], "-dump") == 0)
+        return parse_dump(ctx, i);
+    if (my_strcmp(ctx->av[*i], "-n") == 0)
+        return parse_prog_number(ctx, i);
+    if (my_strcmp(ctx->av[*i], "-a") == 0)
+        return parse_load_adress(ctx, i);
+    return parse_file(ctx, i);
+}
+
+status_t parse_data(int ac, char **av)
+{
+    parse_ctx_t *ctx = parse_ctx_create(ac, av);
+    int i = 1;
+
+    if (ctx == NULL)
+        return ERROR;
+    while (i < ctx->ac) {
+        if (parse_loop(ctx, &i) != SUCCESS) {
+            free(ctx->current);
+            free(ctx);
+            return ERROR;
+        }
+    }
+    free(ctx->current);
+    free(ctx);
+    return SUCCESS;
+}

@@ -1,0 +1,24 @@
+/*
+** EPITECH PROJECT, 2026
+** G-CPE-200-MPL-2-1-corewar-2
+** File description:
+** parser
+*/
+
+#ifndef PARSER_H_
+    #define PARSER_H_
+    #include "main.h"
+    #include "arena.h"
+    #include "player.h"
+
+typedef struct parse_ctx_s {
+    arena_t *arena;
+    player_t *current;
+    int ac;
+    char **av;
+} parse_ctx_t;
+
+status_t parse_data(int ac, char **av);
+parse_ctx_t *parse_ctx_create(int ac, char **av);
+
+#endif /* !PARSER_H_ */

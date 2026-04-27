@@ -7,7 +7,8 @@
 
 #include "main.h"
 #include "utils/utils.h"
-#include "display/display.h"
+#include "display.h"
+#include "parser.h"
 
 status_t main(int ac, char **av)
 {
@@ -21,5 +22,7 @@ status_t main(int ac, char **av)
             return ERROR;
         return SUCCESS;
     }
+    if (parse_data(ac, av) != SUCCESS)
+        return ERROR;
     return SUCCESS;
 }
