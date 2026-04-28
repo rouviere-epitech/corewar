@@ -8,8 +8,8 @@
 #ifndef PARSER_H_
     #define PARSER_H_
     #include "main.h"
-    #include "arena.h"
-    #include "player.h"
+    #include "arena/arena.h"
+    #include "arena/player.h"
 
 typedef struct parse_ctx_s {
     arena_t *arena;

@@ -5,17 +5,17 @@
 ** arena_player_display
 */
 
-#include "arena.h"
-#include "player.h"
+#include "arena/arena.h"
+#include "arena/player.h"
 #include "main.h"
 #include "display.h"
 
 status_t display_player(arena_t *arena)
 {
-    if (!arena || arena->nb_players <= 0)
+    if (!arena || arena->players->count <= 0)
         return ERROR;
-    for (int i = 0; i < arena->nb_players; i++) {
-        if (display_player_info(arena->player[i]) != SUCCESS)
+    for (int i = 0; i < arena->players->count; i++) {
+        if (display_player_info(arena->players->data[i]) != SUCCESS)
             return ERROR;
     }
     return SUCCESS;

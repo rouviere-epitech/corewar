@@ -5,8 +5,8 @@
 ** parse_data
 */
 
-#include "arena.h"
-#include "player.h"
+#include "arena/arena.h"
+#include "arena/player.h"
 #include "utils/utils.h"
 #include "display.h"
 #include "main.h"
@@ -54,7 +54,7 @@ static status_t parse_file(parse_ctx_t *ctx, int *i)
     ctx->current = player_create();
     if (!ctx->current)
         return ERROR;
-    ctx->current->number = ctx->arena->nb_players;
+    ctx->current->number = ctx->arena->players->count;
     *i += 1;
     return SUCCESS;
 }
@@ -70,10 +70,20 @@ static status_t parse_loop(parse_ctx_t *ctx, int *i)
     return parse_file(ctx, i);
 }
 
+static void free_context(parse_ctx_t *ctx)
+{
+    if (ctx) {
+        if (ctx->current)
+            free(ctx->current);
+        free(ctx);
+    }
+}
+
 status_t parse_data(int ac, char **av, arena_t *arena)
 {
     parse_ctx_t *ctx = NULL;
     int i = 1;
+    status_t status = SUCCESS;
 
     if (arena == NULL)
         return ERROR;
@@ -82,12 +92,12 @@ status_t parse_data(int ac, char **av, arena_t *arena)
         return ERROR;
     while (i < ctx->ac) {
         if (parse_loop(ctx, &i) != SUCCESS) {
-            free(ctx->current);
-            free(ctx);
+            free_context(ctx);
             return ERROR;
         }
     }
-    free(ctx->current);
-    free(ctx);
-    return SUCCESS;
+    if (ctx->current->load_address != -1 && !ctx->current->filename)
+        status = ERROR;
+    free_context(ctx);
+    return status;
 }

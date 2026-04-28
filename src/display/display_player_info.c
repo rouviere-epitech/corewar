@@ -5,7 +5,7 @@
 ** display_player_info
 */
 
-#include "player.h"
+#include "arena/player.h"
 #include "utils/utils.h"
 
 status_t display_player_info(player_t *player)

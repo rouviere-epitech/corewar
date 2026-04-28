@@ -8,8 +8,8 @@
 #ifndef DISPLAY_H_
     #define DISPLAY_H_
     #include "main.h"
-    #include "player.h"
-    #include "arena.h"
+    #include "arena/player.h"
+    #include "arena/arena.h"
 
 status_t display_too_few_arguments(void);
 status_t display_usage(void);

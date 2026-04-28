@@ -5,7 +5,7 @@
 ** player_load
 */
 
-#include "player.h"
+#include "arena/player.h"
 #include <fcntl.h>
 #include <unistd.h>
 

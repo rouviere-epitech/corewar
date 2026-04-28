@@ -8,7 +8,7 @@
 #include "main.h"
 #include "utils/utils.h"
 #include "display.h"
-#include "arena.h"
+#include "arena/arena.h"
 
 status_t display_arena_info(arena_t *arena)
 {
@@ -18,7 +18,7 @@ status_t display_arena_info(arena_t *arena)
         my_put_nbr(arena->dump_cycle) == -1 || my_putstr("\n") != SUCCESS)
         return ERROR;
     if (my_putstr("Number of players: ") != SUCCESS ||
-        my_put_nbr(arena->nb_players) == -1 || my_putstr("\n") != SUCCESS)
+        my_put_nbr(arena->players->count) == -1 || my_putstr("\n") != SUCCESS)
         return ERROR;
     if (display_player(arena) == ERROR)
         return ERROR;

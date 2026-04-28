@@ -6,7 +6,7 @@
 */
 
 #include "parser.h"
-#include "arena.h"
+#include "arena/arena.h"
 #include <stdlib.h>
 
 parse_ctx_t *parse_ctx_create(int ac, char **av, arena_t *arena)
