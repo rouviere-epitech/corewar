@@ -4,9 +4,8 @@
 ** File description:
 ** Duplicates a string
 */
-
-#include "utils/utils.h"
 #include <stdlib.h>
+#include "utils/utils.h"
 
 char *my_strdup(const char *str)
 {

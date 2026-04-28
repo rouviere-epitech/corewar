@@ -20,5 +20,6 @@ typedef struct player_s {
 player_t *player_create(void);
 void player_destroy(player_t *player);
 status_t player_load(player_t *player);
+status_t player_display(player_t *player);
 
 #endif /* !PLAYER_H_ */
