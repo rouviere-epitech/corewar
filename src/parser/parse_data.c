@@ -1,15 +1,14 @@
 /*
 ** EPITECH PROJECT, 2026
-** G-CPE-200-MPL-2-1-corewar-2
+** parse_data.c
 ** File description:
-** parse_data
+** Parses the command line arguments and fills the arena
 */
-
 #include <stdlib.h>
 #include "arena/arena.h"
 #include "arena/player.h"
 #include "main.h"
-#include "parser.h"
+#include "parser/parser.h"
 #include "utils/utils.h"
 
 static status_t parse_dump(parse_ctx_t *ctx, int *i)

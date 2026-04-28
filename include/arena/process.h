@@ -7,6 +7,7 @@
 #ifndef PROCESS_H_
     #define PROCESS_H_
     #include "arena/player.h"
+    #define REG_NUMBER 16
 
 typedef struct process_s {
     int pc;

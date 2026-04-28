@@ -11,7 +11,7 @@
 
 status_t display_too_few_arguments(void);
 status_t display_usage(void);
-
+int swap_endian(int n);
 size_t my_strlen(const char *str);
 int my_putstr(const char *str);
 int my_strcmp(const char *s1, const char *s2);

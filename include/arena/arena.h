@@ -8,11 +8,14 @@
 #ifndef ARENA_H_
     #define ARENA_H_
     #include "utils/array.h"
+    #include "main.h"
+    #define MEM_SIZE (sizeof(byte_t) * 6 * 1024)
 
 typedef struct arena_s {
     int dump_cycle;
     array_t *players;
     array_t *processes;
+    byte_t memory[MEM_SIZE];
 } arena_t;
 
 arena_t *arena_create(void);

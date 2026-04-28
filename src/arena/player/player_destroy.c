@@ -11,7 +11,9 @@ void player_destroy(player_t *player)
 {
     if (player == NULL)
         return;
-    if (player->filename != NULL)
+    if (player->filename)
         free(player->filename);
+    if (player->content)
+        free(player->content);
     free(player);
 }

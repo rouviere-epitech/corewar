@@ -18,5 +18,10 @@ player_t *player_create(void)
     player->is_edited = false;
     player->filename = NULL;
     player->header = (header_t){0};
+    player->content = NULL;
+    if (player->content == NULL) {
+        free(player);
+        return NULL;
+    }
     return player;
 }

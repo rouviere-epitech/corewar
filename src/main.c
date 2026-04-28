@@ -6,7 +6,7 @@
 */
 #include "main.h"
 #include "arena/arena.h"
-#include "parser.h"
+#include "parser/parser.h"
 #include "utils/utils.h"
 
 static status_t init_game(int ac, char **av)

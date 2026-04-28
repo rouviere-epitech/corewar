@@ -10,6 +10,7 @@
     #define SUCCESS 0
     #define ERROR 84
 
+typedef char byte_t;
 typedef int status_t;
 
 #endif /* !GLOBAL_H_ */

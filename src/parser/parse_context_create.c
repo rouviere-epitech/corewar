@@ -1,13 +1,12 @@
 /*
 ** EPITECH PROJECT, 2026
-** G-CPE-200-MPL-2-1-corewar-2
+** parse_context_create.c
 ** File description:
-** parse_context_create
+** Creates a parsing context with default values
 */
-
-#include "parser.h"
-#include "arena/arena.h"
 #include <stdlib.h>
+#include "arena/arena.h"
+#include "parser/parser.h"
 
 parse_ctx_t *parse_ctx_create(int ac, char **av, arena_t *arena)
 {
