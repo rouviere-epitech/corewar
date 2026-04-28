@@ -5,12 +5,12 @@
 ** parse_data
 */
 
+#include <stdlib.h>
 #include "arena/arena.h"
 #include "arena/player.h"
-#include "utils/utils.h"
 #include "main.h"
 #include "parser.h"
-#include <stdlib.h>
+#include "utils/utils.h"
 
 static status_t parse_dump(parse_ctx_t *ctx, int *i)
 {
@@ -48,7 +48,7 @@ static status_t parse_file(parse_ctx_t *ctx, int *i)
         return ERROR;
     if (player_load(ctx->current) != SUCCESS)
         return ERROR;
-    if (arena_add_player(ctx->arena, ctx->current) == NULL)
+    if (array_push(ctx->arena->players, ctx->current) == ERROR)
         return ERROR;
     ctx->current = player_create();
     if (!ctx->current)

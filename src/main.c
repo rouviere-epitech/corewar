@@ -4,11 +4,10 @@
 ** File description:
 ** main
 */
-
 #include "main.h"
-#include "utils/utils.h"
-#include "display.h"
+#include "arena/arena.h"
 #include "parser.h"
+#include "utils/utils.h"
 
 static status_t init_game(int ac, char **av)
 {
@@ -21,7 +20,7 @@ static status_t init_game(int ac, char **av)
         arena_destroy(arena);
         return ERROR;
     }
-    if (display_arena_info(arena) != SUCCESS) {
+    if (arena_display_info(arena) != SUCCESS) {
         arena_destroy(arena);
         return ERROR;
     }

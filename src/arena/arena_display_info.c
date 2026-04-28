@@ -18,7 +18,7 @@ status_t arena_display_info(arena_t *arena)
     if (my_putstr("Number of players: ") != SUCCESS ||
         my_put_nbr(arena->players->count) == -1 || my_putstr("\n") != SUCCESS)
         return ERROR;
-    if (display_player(arena) == ERROR)
+    if (arena_display_players(arena) == ERROR)
         return ERROR;
     return SUCCESS;
 }
