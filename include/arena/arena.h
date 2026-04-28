@@ -17,7 +17,7 @@ typedef struct arena_s {
 
 arena_t *arena_create(void);
 void arena_destroy(arena_t *arena);
-status_t arena_player_display(arena_t *arena);
+status_t arena_display_players(arena_t *arena);
 status_t arena_display_info(arena_t *arena);
 
 #endif /* !ARENA_H_ */
