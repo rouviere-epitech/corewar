@@ -27,9 +27,7 @@ status_t display_player_info(player_t *player)
         my_putstr(player->header.prog_name) != SUCCESS)
         return ERROR;
     if (my_putstr(" comment=") != SUCCESS || my_putstr(player->header.comment)
-        != SUCCESS)
-        return ERROR;
-    if (my_putstr("\n") != SUCCESS)
+        != SUCCESS || my_putstr("\n") != SUCCESS)
         return ERROR;
     return SUCCESS;
 }
