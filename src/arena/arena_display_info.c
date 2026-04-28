@@ -5,7 +5,6 @@
 ** Displays the arena's information
 */
 #include "arena/arena.h"
-#include "display.h"
 #include "main.h"
 #include "utils/utils.h"
 

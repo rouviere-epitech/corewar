@@ -8,7 +8,6 @@
 #include "arena/arena.h"
 #include "arena/player.h"
 #include "main.h"
-#include "display.h"
 
 status_t display_player(arena_t *arena)
 {

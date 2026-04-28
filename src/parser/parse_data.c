@@ -8,7 +8,6 @@
 #include "arena/arena.h"
 #include "arena/player.h"
 #include "utils/utils.h"
-#include "display.h"
 #include "main.h"
 #include "parser.h"
 #include <stdlib.h>
