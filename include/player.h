@@ -13,7 +13,6 @@
 typedef struct player_s {
     int number;
     int load_address;
-    int size;
     char *filename;
     header_t header;
 } player_t;

@@ -9,6 +9,14 @@
 #include <fcntl.h>
 #include <unistd.h>
 
+static int swap_endian(int n)
+{
+    return ((n & 0xFF) << 24) |
+        ((n & 0xFF00) << 8) |
+        ((n & 0xFF0000) >> 8) |
+        ((n >> 24) & 0xFF);
+}
+
 status_t player_load(player_t *player)
 {
     int fd = 0;
@@ -23,6 +31,8 @@ status_t player_load(player_t *player)
             return ERROR;
         return ERROR;
     }
+    player->header.magic = swap_endian(player->header.magic);
+    player->header.prog_size = swap_endian(player->header.prog_size);
     if (player->header.magic != COREWAR_EXEC_MAGIC) {
         if (close(fd) == -1)
             return ERROR;
