@@ -9,10 +9,11 @@
     #define PLAYER_H_
     #include "main.h"
     #include "op.h"
-
+    #include <stdbool.h>
 typedef struct player_s {
     int number;
     int load_address;
+    bool is_edited;
     char *filename;
     header_t header;
 } player_t;

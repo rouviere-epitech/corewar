@@ -26,6 +26,7 @@ static status_t parse_prog_number(parse_ctx_t *ctx, int *i)
     if (*i + 1 >= ctx->ac)
         return ERROR;
     ctx->current->number = my_atoi(ctx->av[*i + 1]);
+    ctx->current->is_edited = true;
     *i += 2;
     return SUCCESS;
 }
@@ -35,6 +36,7 @@ static status_t parse_load_adress(parse_ctx_t *ctx, int *i)
     if (*i + 1 >= ctx->ac)
         return ERROR;
     ctx->current->load_address = my_atoi(ctx->av[*i + 1]);
+    ctx->current->is_edited = true;
     *i += 2;
     return SUCCESS;
 }
@@ -48,12 +50,13 @@ static status_t parse_file(parse_ctx_t *ctx, int *i)
         return ERROR;
     if (player_load(ctx->current) != SUCCESS)
         return ERROR;
+    if (ctx->current->number == 0)
+        ctx->current->number = ctx->arena->players->count;
     if (array_push(ctx->arena->players, ctx->current) == ERROR)
         return ERROR;
     ctx->current = player_create();
     if (!ctx->current)
         return ERROR;
-    ctx->current->number = ctx->arena->players->count;
     *i += 1;
     return SUCCESS;
 }
@@ -82,7 +85,6 @@ status_t parse_data(int ac, char **av, arena_t *arena)
 {
     parse_ctx_t *ctx = NULL;
     int i = 1;
-    status_t status = SUCCESS;
 
     if (arena == NULL)
         return ERROR;
@@ -95,8 +97,10 @@ status_t parse_data(int ac, char **av, arena_t *arena)
             return ERROR;
         }
     }
-    if (ctx->current->load_address != -1 && !ctx->current->filename)
-        status = ERROR;
+    if (ctx->current->is_edited == true) {
+        free_context(ctx);
+        return ERROR;
+    }
     free_context(ctx);
-    return status;
+    return SUCCESS;
 }
