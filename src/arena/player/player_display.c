@@ -23,9 +23,8 @@ status_t player_display(player_t *player)
         my_put_nbr(player->load_address) == -1)
         return ERROR;
     if (my_putstr(" prog_name=") != SUCCESS ||
-        my_putstr(player->header.prog_name) != SUCCESS)
-        return ERROR;
-    if (my_putstr(" comment=") != SUCCESS ||
+        my_putstr(player->header.prog_name) != SUCCESS ||
+        my_putstr(" comment=") != SUCCESS ||
         my_putstr(player->header.comment) != SUCCESS ||
         my_putstr("\n") != SUCCESS)
         return ERROR;
