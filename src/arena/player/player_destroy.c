@@ -1,12 +1,11 @@
 /*
 ** EPITECH PROJECT, 2026
-** G-CPE-200-MPL-2-1-corewar-2
+** player_destroy.c
 ** File description:
-** player_destroy
+** Destroys a player and frees its resources
 */
-
-#include "player.h"
 #include <stdlib.h>
+#include "arena/player.h"
 
 void player_destroy(player_t *player)
 {

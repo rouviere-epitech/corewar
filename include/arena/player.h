@@ -1,8 +1,8 @@
 /*
 ** EPITECH PROJECT, 2026
-** G-CPE-200-MPL-2-1-corewar-2
+** arena/player.h
 ** File description:
-** player
+** Player management in the arena
 */
 
 #ifndef PLAYER_H_

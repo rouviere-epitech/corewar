@@ -1,12 +1,13 @@
 /*
 ** EPITECH PROJECT, 2026
-** G-CPE-200-MPL-2-1-corewar-2
+** arena_create.c
 ** File description:
-** arena_create
+** Creates an arena
 */
-
 #include <stdlib.h>
-#include "arena.h"
+#include "arena/arena.h"
+#include "arena/process.h"
+#include "utils/array.h"
 
 arena_t *arena_create(void)
 {
@@ -15,7 +16,7 @@ arena_t *arena_create(void)
     if (arena == NULL)
         return NULL;
     arena->dump_cycle = -1;
-    arena->nb_players = 0;
-    arena->player = NULL;
+    arena->players = array_create((array_element_destroy_t)player_destroy);
+    arena->processes = array_create((array_element_destroy_t)process_destroy);
     return arena;
 }

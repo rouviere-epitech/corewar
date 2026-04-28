@@ -1,23 +1,17 @@
 /*
 ** EPITECH PROJECT, 2026
-** G-CPE-200-MPL-2-1-corewar-2
+** arena_destroy.c
 ** File description:
-** arena_destroy
+** Destroys the arena and all its processes
 */
-
-#include "arena.h"
-#include "player.h"
 #include <stdlib.h>
+#include "arena/arena.h"
 
 void arena_destroy(arena_t *arena)
 {
     if (arena == NULL)
         return;
-    for (int i = 0; i < arena->nb_players; i++) {
-        if (arena->player[i] != NULL) {
-            player_destroy(arena->player[i]);
-        }
-    }
-    free(arena->player);
+    array_destroy(arena->processes, true);
+    array_destroy(arena->players, true);
     free(arena);
 }

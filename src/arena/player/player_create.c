@@ -1,14 +1,13 @@
 /*
 ** EPITECH PROJECT, 2026
-** G-CPE-200-MPL-2-1-corewar-2
+** player_create.c
 ** File description:
-** player_create
+** Creates a player structure with default values
 */
-
 #include <stdlib.h>
-#include "player.h"
+#include "arena/player.h"
 
-player_t *player_create()
+player_t *player_create(void)
 {
     player_t *player = malloc(sizeof(player_t));
 
