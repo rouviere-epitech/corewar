@@ -42,15 +42,19 @@ static status_t parse_load_adress(parse_ctx_t *ctx, int *i)
 
 static status_t parse_file(parse_ctx_t *ctx, int *i)
 {
+    if (!ctx || !ctx->current)
+        return ERROR;
     ctx->current->filename = my_strdup(ctx->av[*i]);
-    if (ctx->current->filename == NULL)
+    if (!ctx->current->filename)
+        return ERROR;
+    if (player_load(ctx->current) != SUCCESS)
         return ERROR;
     if (arena_add_player(ctx->arena, ctx->current) == NULL)
         return ERROR;
     ctx->current = player_create();
-    ctx->current->number = ctx->arena->nb_players;
-    if (ctx->current == NULL)
+    if (!ctx->current)
         return ERROR;
+    ctx->current->number = ctx->arena->nb_players;
     *i += 1;
     return SUCCESS;
 }

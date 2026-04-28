@@ -18,5 +18,6 @@ player_t *player_create()
     player->load_address = -1;
     player->filename = NULL;
     player->size = 0;
+    player->header = (header_t){0};
     return player;
 }
