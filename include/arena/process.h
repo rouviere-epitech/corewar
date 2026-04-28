@@ -6,7 +6,7 @@
 */
 #ifndef PROCESS_H_
     #define PROCESS_H_
-    #include "player.h"
+    #include "arena/player.h"
 
 typedef struct process_s {
     int pc;
