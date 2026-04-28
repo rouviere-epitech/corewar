@@ -17,6 +17,17 @@ static int swap_endian(int n)
         ((n >> 24) & 0xFF);
 }
 
+static status_t player_check_data(player_t *player)
+{
+    if (!player)
+        return ERROR;
+    player->header.magic = swap_endian(player->header.magic);
+    player->header.prog_size = swap_endian(player->header.prog_size);
+    if (player->header.magic != COREWAR_EXEC_MAGIC)
+        return ERROR;
+    return SUCCESS;
+}
+
 status_t player_load(player_t *player)
 {
     int fd = 0;
@@ -31,9 +42,7 @@ status_t player_load(player_t *player)
             return ERROR;
         return ERROR;
     }
-    player->header.magic = swap_endian(player->header.magic);
-    player->header.prog_size = swap_endian(player->header.prog_size);
-    if (player->header.magic != COREWAR_EXEC_MAGIC) {
+    if (player_check_data(player) == ERROR) {
         if (close(fd) == -1)
             return ERROR;
         return ERROR;
