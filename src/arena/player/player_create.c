@@ -17,7 +17,16 @@ player_t *player_create(void)
     player->load_address = -1;
     player->is_edited = false;
     player->filename = NULL;
-    player->header = (header_t){0};
+    player->header.magic = 0;
+    player->header.prog_name[0] = '\0';
+    player->header.padding[0] = 0;
+    player->header.padding[1] = 0;
+    player->header.padding[2] = 0;
+    player->header.prog_size = 0;
+    player->header.comment[0] = '\0';
+    player->header.padding2[0] = 0;
+    player->header.padding2[1] = 0;
+    player->header.padding2[2] = 0;
     player->content = NULL;
     return player;
 }
