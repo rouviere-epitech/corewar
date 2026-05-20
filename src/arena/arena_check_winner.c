@@ -1,48 +1,66 @@
 /*
 ** EPITECH PROJECT, 2026
-** arena_run.c
+** arena_check_winner.c
 ** File description:
-** Runs the arena by executing cycles until a winner is determined
+** Checks if the arena has a winner
 */
 #include "arena/arena.h"
 #include "arena/process.h"
-#include "main.h"
 #include "utils/utils.h"
 
-static status_t update_status(arena_t *arena)
+static player_t *get_remaining_player(arena_t *arena)
+{
+    process_t *process = NULL;
+    player_t *player = NULL;
+
+    for (size_t i = 0; i < arena->processes->count; i++) {
+        process = arena->processes->data[i];
+        if (!process->alive)
+            continue;
+        if (player && player != process->owner)
+            return NULL;
+        player = process->owner;
+    }
+    return player;
+}
+
+static bool has_alive_process(arena_t *arena)
 {
     process_t *process = NULL;
 
-    if (!arena || !arena->processes)
-        return ERROR;
     for (size_t i = 0; i < arena->processes->count; i++) {
         process = arena->processes->data[i];
-        if (process->owner->last_live_cycle + CYCLE_TO_DIE <= arena->cycle)
-            process->alive = false;
+        if (process->alive)
+            return true;
     }
-    return SUCCESS;
+    return false;
+}
+
+static void display_winner(player_t *player)
+{
+    my_putstr("The player ");
+    my_put_nbr(player->number);
+    my_putstr("(");
+    my_putstr(player->header.prog_name);
+    my_putstr(")has won.\n");
 }
 
 bool arena_check_winner(arena_t *arena)
 {
     player_t *player = NULL;
-    process_t *process = NULL;
 
-    if (!arena || !arena->processes || update_status(arena) == ERROR)
+    if (!arena || !arena->processes)
         return false;
-    for (size_t i = 0; i < arena->processes->count; i++) {
-        process = arena->processes->data[i];
-        if (process->alive && player && process->owner != player)
-            return false;
-        if (process->alive)
-            player = process->owner;
+    player = get_remaining_player(arena);
+    if (player && has_alive_process(arena)) {
+        display_winner(player);
+        return true;
     }
-    if (player) {
-        my_putstr("The player ");
-        my_put_nbr(player->number);
-        my_putstr("(");
-        my_putstr(player->header.prog_name);
-        my_putstr(") has won.\n");
+    if (!has_alive_process(arena) && arena->last_live_player) {
+        display_winner(arena->last_live_player);
+        return true;
     }
-    return player != NULL;
+    if (!has_alive_process(arena))
+        return true;
+    return false;
 }

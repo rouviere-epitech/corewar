@@ -26,7 +26,7 @@ static size_t get_arg_size(instruction_t *instruction, size_t arg_index)
 {
     switch (instruction->args[arg_index].type) {
         case T_REG:
-            return REG_SIZE;
+            return REG_ARG_SIZE;
         case T_DIR:
             return use_indexes(instruction->type) ? IND_SIZE : DIR_SIZE;
         case T_IND:
@@ -38,7 +38,7 @@ static size_t get_arg_size(instruction_t *instruction, size_t arg_index)
 status_t instruction_parse_arg_values(arena_t *arena,
     instruction_t *instruction)
 {
-    size_t address = instruction->address + instruction->size % MEM_SIZE;
+    size_t address = (instruction->address + instruction->size) % MEM_SIZE;
     size_t arg_size = 0;
 
     for (int i = 0; i < MAX_ARGS_COUNT; i++) {

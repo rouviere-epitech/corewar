@@ -19,6 +19,7 @@ process_t *process_create(player_t *player, size_t id)
     process->carry = 0;
     process->cycles_to_wait = -1;
     process->alive = true;
+    process->has_lived = false;
     process->registers[0] = player->number;
     for (int i = 1; i < REG_NUMBER; i++)
         process->registers[i] = 0;

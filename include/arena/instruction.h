@@ -13,7 +13,8 @@
     #include "arena/_contracts.h"
     #define MAX_ARGS_COUNT 4
 
-    #define REG_SIZE 1
+    #define REG_SIZE 4
+    #define REG_ARG_SIZE 1
     #define IND_SIZE 2
     #define DIR_SIZE 4
 
@@ -68,7 +69,10 @@ status_t instruction_execute(arena_t *a, process_t *proc, instruction_t *inst);
 void instruction_destroy(instruction_t *instruction);
 status_t instruction_parse_arg_values(arena_t *arena,
     instruction_t *instruction);
-int instruction_get_arg_value(arena_t *arena, process_t *process, arg_t *arg);
+status_t instruction_get_arg_value(arena_t *arena,
+    process_t *process, arg_t *arg, int *value);
+status_t instruction_get_long_arg_value(arena_t *arena,
+    process_t *process, arg_t *arg, int *value);
 void instruction_destroy(instruction_t *instruction);
 
 #endif /* !INSTRUCTION_H_ */

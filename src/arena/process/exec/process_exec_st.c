@@ -8,21 +8,11 @@
 #include "arena/instruction.h"
 #include "arena/process.h"
 #include "operation.h"
-
-static size_t wrap_address(int address)
-{
-    int wrapped = address % (int)MEM_SIZE;
-
-    if (wrapped < 0)
-        wrapped += (int)MEM_SIZE;
-    return (size_t)wrapped;
-}
-
 status_t process_exec_st(arena_t *arena, process_t *proc, instruction_t *inst)
 {
-    int value = instruction_get_arg_value(arena, proc, &inst->args[0]);
+    int value = 0;
 
-    if (value == -1)
+    if (instruction_get_arg_value(arena, proc, &inst->args[0], &value) == ERROR)
         return ERROR;
     if (inst->args[1].type == T_REG) {
         if (inst->args[1].value < 1 || inst->args[1].value > REG_NUMBER)
@@ -32,7 +22,7 @@ status_t process_exec_st(arena_t *arena, process_t *proc, instruction_t *inst)
     }
     arena_set_value(arena,
         proc,
-        wrap_address(proc->pc + inst->args[1].value % IDX_MOD),
+        arena_wrap_address((int)proc->pc + inst->args[1].value % IDX_MOD),
         value);
     return SUCCESS;
 }

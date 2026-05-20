@@ -11,20 +11,51 @@
 #include "parser/parser.h"
 #include "utils/utils.h"
 
+static bool parse_number(char *str, int *value)
+{
+    int i = 0;
+    int sign = 1;
+    int result = 0;
+
+    if (!str || !value)
+        return false;
+    if (str[i] == '-')
+        sign = -1;
+    if (str[i] == '-' || str[i] == '+')
+        i++;
+    if (str[i] == '\0')
+        return false;
+    for (; str[i] != '\0'; i++) {
+        if (str[i] < '0' || str[i] > '9')
+            return false;
+        result = result * 10 + str[i] - '0';
+    }
+    *value = result * sign;
+    return true;
+}
+
 static status_t parse_dump(parse_ctx_t *ctx, int *i)
 {
+    int value = 0;
+
     if (*i + 1 >= ctx->ac)
         return ERROR;
-    ctx->arena->dump_cycle = my_atoi(ctx->av[*i + 1]);
+    if (!parse_number(ctx->av[*i + 1], &value) || value < 0)
+        return ERROR;
+    ctx->arena->dump_cycle = value;
     *i += 2;
     return SUCCESS;
 }
 
 static status_t parse_prog_number(parse_ctx_t *ctx, int *i)
 {
+    int value = 0;
+
     if (*i + 1 >= ctx->ac)
         return ERROR;
-    ctx->current->number = my_atoi(ctx->av[*i + 1]);
+    if (!parse_number(ctx->av[*i + 1], &value) || value <= 0)
+        return ERROR;
+    ctx->current->number = value;
     ctx->current->is_edited = true;
     *i += 2;
     return SUCCESS;
@@ -32,12 +63,37 @@ static status_t parse_prog_number(parse_ctx_t *ctx, int *i)
 
 static status_t parse_load_adress(parse_ctx_t *ctx, int *i)
 {
+    int value = 0;
+
     if (*i + 1 >= ctx->ac)
         return ERROR;
-    ctx->current->load_address = my_atoi(ctx->av[*i + 1]);
+    if (!parse_number(ctx->av[*i + 1], &value))
+        return ERROR;
+    ctx->current->load_address = (int)arena_wrap_address(value);
     ctx->current->is_edited = true;
     *i += 2;
     return SUCCESS;
+}
+
+static bool number_is_used(arena_t *arena, int number)
+{
+    player_t *player = NULL;
+
+    for (size_t i = 0; i < arena->players->count; i++) {
+        player = arena->players->data[i];
+        if (player->number == number)
+            return true;
+    }
+    return false;
+}
+
+static int get_first_free_number(arena_t *arena)
+{
+    int number = 1;
+
+    while (number_is_used(arena, number))
+        number++;
+    return number;
 }
 
 static status_t parse_file(parse_ctx_t *ctx, int *i)
@@ -50,10 +106,12 @@ static status_t parse_file(parse_ctx_t *ctx, int *i)
     if (player_load(ctx->current) != SUCCESS)
         return ERROR;
     if (ctx->current->number == 0)
-        ctx->current->number = ctx->arena->players->count;
+        ctx->current->number = get_first_free_number(ctx->arena);
+    if (number_is_used(ctx->arena, ctx->current->number))
+        return ERROR;
     if (array_push(ctx->arena->players, ctx->current) == ERROR)
         return ERROR;
-    ctx->current = player_create(ctx->current->number + 1);
+    ctx->current = player_create(0);
     if (!ctx->current)
         return ERROR;
     *i += 1;
@@ -75,7 +133,7 @@ static void free_context(parse_ctx_t *ctx)
 {
     if (ctx) {
         if (ctx->current)
-            free(ctx->current);
+            player_destroy(ctx->current);
         free(ctx);
     }
 }

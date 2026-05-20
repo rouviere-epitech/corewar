@@ -27,6 +27,37 @@ static void parse_coding_byte(arena_t *arena, instruction_t *instruction)
     }
 }
 
+static op_t *get_op_by_type(instruction_type_t type)
+{
+    op_t *op_table = get_op_table();
+
+    for (size_t i = 0; op_table[i].name; i++)
+        if (op_table[i].type == type)
+            return &op_table[i];
+    return NULL;
+}
+
+static status_t validate_extra_args(instruction_t *instruction, op_t *op)
+{
+    for (size_t i = op->arg_count; i < MAX_ARGS_COUNT; i++)
+        if (instruction->args[i].type != 0)
+            return ERROR;
+    return SUCCESS;
+}
+
+static status_t validate_arg_types(instruction_t *instruction)
+{
+    op_t *op = get_op_by_type(instruction->type);
+
+    if (!op)
+        return ERROR;
+    for (size_t i = 0; i < op->arg_count; i++) {
+        if ((instruction->args[i].type & op->arg_types[i]) == 0)
+            return ERROR;
+    }
+    return validate_extra_args(instruction, op);
+}
+
 static status_t parse_instruction_arg_types(arena_t *arena,
     instruction_t *instruction)
 {
@@ -38,7 +69,7 @@ static status_t parse_instruction_arg_types(arena_t *arena,
     } else {
         instruction->args[0].type = T_DIR;
     }
-    return SUCCESS;
+    return validate_arg_types(instruction);
 }
 
 instruction_type_t get_instruction_type(byte_t inst_code)

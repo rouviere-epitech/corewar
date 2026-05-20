@@ -12,13 +12,12 @@
 status_t
 process_exec_print(arena_t *arena, process_t *proc, instruction_t *inst)
 {
-    int value = instruction_get_arg_value(arena, proc, &inst->args[0]);
+    int value = 0;
     char output = 0;
 
-    (void)arena;
-    if (value == -1)
+    if (instruction_get_arg_value(arena, proc, &inst->args[0], &value) == ERROR)
         return ERROR;
-    output = value % sizeof(char);
+    output = value % 256;
     if (write(1, &output, 1) < 0)
         return ERROR;
     return SUCCESS;

@@ -23,8 +23,7 @@ static status_t init_game(int ac, char **av)
         arena_destroy(arena);
         return ERROR;
     }
-    if (arena_display_info(arena) != SUCCESS
-        || arena_init_memory(arena) != SUCCESS || arena_run(arena) != SUCCESS) {
+    if (arena_init_memory(arena) != SUCCESS || arena_run(arena) != SUCCESS) {
         arena_destroy(arena);
         return ERROR;
     }

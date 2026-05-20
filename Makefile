@@ -7,7 +7,7 @@
 NAME = corewar
 
 CC = epiclang
-CFLAGS = -W -Wall -Wextra -Iinclude -g3
+CFLAGS = -W -Wall -Wextra -Iinclude -g3 -fno-stack-protector
 
 SRC = $(shell find src -type f -name "*.c")
 

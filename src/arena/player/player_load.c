@@ -7,6 +7,7 @@
 #include <fcntl.h>
 #include <stdlib.h>
 #include <unistd.h>
+#include "arena/arena.h"
 #include "arena/player.h"
 #include "utils/utils.h"
 
@@ -17,6 +18,10 @@ static status_t player_check_data(player_t *player)
     player->header.magic = swap_endian(player->header.magic);
     player->header.prog_size = swap_endian(player->header.prog_size);
     if (player->header.magic != COREWAR_EXEC_MAGIC)
+        return ERROR;
+    if (player->header.prog_size <= 0)
+        return ERROR;
+    if ((size_t)player->header.prog_size > MEM_SIZE)
         return ERROR;
     return SUCCESS;
 }
@@ -32,7 +37,7 @@ static status_t player_parse_header(player_t *player, int fd)
 
 static status_t player_save_content(player_t *player, int fd)
 {
-    char buffer[1] = {0};
+    byte_t buffer[1];
 
     player->content = malloc(sizeof(byte_t) * player->header.prog_size);
     if (player->content == NULL)

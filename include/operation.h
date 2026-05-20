@@ -17,7 +17,7 @@
     #define T_REG 1
     #define T_DIR 2
     #define T_IND 4
-    #define T_MIXED T_REG | T_DIR | T_IND
+    #define T_MIXED (T_REG | T_DIR | T_IND)
 
 typedef char args_type_t;
 

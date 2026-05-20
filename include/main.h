@@ -7,10 +7,11 @@
 
 #ifndef GLOBAL_H_
     #define GLOBAL_H_
+    #include <stdint.h>
     #define SUCCESS 0
     #define ERROR 84
 
-typedef char byte_t;
+typedef uint8_t byte_t;
 typedef int status_t;
 
 #endif /* !GLOBAL_H_ */

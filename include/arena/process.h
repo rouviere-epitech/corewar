@@ -13,9 +13,12 @@
     #include "arena/player.h"
     #define REG_NUMBER 16
     #define CYCLE_TO_DIE 1536
+    #define CYCLE_DELTA 50
+    #define NBR_LIVE 40
 
 typedef struct process_s {
     bool alive;
+    bool has_lived;
     size_t id;
     size_t pc;
     bool carry;

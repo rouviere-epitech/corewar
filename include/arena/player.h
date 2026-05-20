@@ -32,6 +32,7 @@ typedef struct player_s {
     header_t header;
     byte_t *content;
     size_t last_live_cycle;
+    bool has_lived;
 } player_t;
 
 player_t *player_create(int number);

@@ -16,7 +16,11 @@ arena_t *arena_create(void)
     if (arena == NULL)
         return NULL;
     arena->cycle = 0;
+    arena->cycles_since_check = 0;
     arena->dump_cycle = -1;
+    arena->cycle_to_die = CYCLE_TO_DIE;
+    arena->live_count = 0;
+    arena->last_live_player = NULL;
     arena->players = array_create((array_element_destroy_t)player_destroy);
     arena->processes = array_create((array_element_destroy_t)process_destroy);
     for (size_t i = 0; i < MEM_SIZE; ++i) {

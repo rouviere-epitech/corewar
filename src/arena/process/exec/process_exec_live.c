@@ -23,16 +23,20 @@ static player_t *get_player_by_number(arena_t *arena, int number)
 
 status_t process_exec_live(arena_t *arena, process_t *proc, instruction_t *inst)
 {
-    int player_number = instruction_get_arg_value(arena, proc, &inst->args[0]);
+    int player_number = inst->args[0].value;
     player_t *player = get_player_by_number(arena, player_number);
 
+    proc->has_lived = true;
+    arena->live_count++;
     if (!player)
-        return ERROR;
+        return SUCCESS;
     player->last_live_cycle = arena->cycle;
+    player->has_lived = true;
+    arena->last_live_player = player;
     my_putstr("The player ");
     my_put_nbr(player->number);
     my_putstr("(");
     my_putstr(player->header.prog_name);
-    my_putstr(") is alive.\n");
+    my_putstr(")is alive.\n");
     return SUCCESS;
 }

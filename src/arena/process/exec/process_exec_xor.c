@@ -10,11 +10,15 @@
 
 status_t process_exec_xor(arena_t *arena, process_t *proc, instruction_t *inst)
 {
-    int arg1 = instruction_get_arg_value(arena, proc, &inst->args[0]);
-    int arg2 = instruction_get_arg_value(arena, proc, &inst->args[1]);
+    int arg1 = 0;
+    int arg2 = 0;
     int reg = inst->args[2].value;
 
-    if (reg < 1 || reg > REG_NUMBER || arg1 == -1 || arg2 == -1)
+    if (instruction_get_arg_value(arena, proc, &inst->args[0], &arg1) == ERROR)
+        return ERROR;
+    if (instruction_get_arg_value(arena, proc, &inst->args[1], &arg2) == ERROR)
+        return ERROR;
+    if (reg < 1 || reg > REG_NUMBER)
         return ERROR;
     proc->registers[reg - 1] = arg1 ^ arg2;
     proc->carry = proc->registers[reg - 1] == 0;

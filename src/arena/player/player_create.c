@@ -27,5 +27,6 @@ player_t *player_create(int number)
         player->header.padding2[i] = 0;
     player->content = NULL;
     player->last_live_cycle = 0;
+    player->has_lived = false;
     return player;
 }
