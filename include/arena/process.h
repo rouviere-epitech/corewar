@@ -12,7 +12,7 @@
     #include "arena/instruction.h"
     #include "arena/player.h"
     #define REG_NUMBER 16
-    #define CYCLE_TO_DIE 4
+    #define CYCLE_TO_DIE 1536
 
 typedef struct process_s {
     bool alive;
