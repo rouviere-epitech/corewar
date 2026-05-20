@@ -18,7 +18,7 @@ parse_ctx_t *parse_ctx_create(int ac, char **av, arena_t *arena)
     if (ctx == NULL)
         return NULL;
     ctx->arena = arena;
-    ctx->current = player_create();
+    ctx->current = player_create(0);
     if (ctx->current == NULL) {
         free(ctx);
         return NULL;

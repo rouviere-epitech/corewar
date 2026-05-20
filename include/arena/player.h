@@ -8,6 +8,7 @@
 #ifndef PLAYER_H_
     #define PLAYER_H_
     #include <stdbool.h>
+    #include <stddef.h>
     #include "main.h"
 
     #define PROG_NAME_LENGTH 128
@@ -17,10 +18,10 @@
 typedef struct header_s {
     int magic;
     char prog_name[PROG_NAME_LENGTH + 1];
-    char padding[3];
+    byte_t padding[3];
     int prog_size;
     char comment[COMMENT_LENGTH + 1];
-    char padding2[3];
+    byte_t padding2[3];
 } header_t;
 
 typedef struct player_s {
@@ -29,10 +30,11 @@ typedef struct player_s {
     bool is_edited;
     char *filename;
     header_t header;
-    char *content;
+    byte_t *content;
+    size_t last_live_cycle;
 } player_t;
 
-player_t *player_create(void);
+player_t *player_create(int number);
 void player_destroy(player_t *player);
 status_t player_display(player_t *player);
 status_t player_load(player_t *player);

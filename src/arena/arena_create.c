@@ -15,6 +15,7 @@ arena_t *arena_create(void)
 
     if (arena == NULL)
         return NULL;
+    arena->cycle = 0;
     arena->dump_cycle = -1;
     arena->players = array_create((array_element_destroy_t)player_destroy);
     arena->processes = array_create((array_element_destroy_t)process_destroy);

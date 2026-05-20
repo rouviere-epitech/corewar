@@ -10,17 +10,26 @@
     #include "utils/array.h"
     #include "main.h"
     #define MEM_SIZE (sizeof(byte_t) * 6 * 1024)
+    #define IDX_MOD 512
 
 typedef struct arena_s {
     int dump_cycle;
     array_t *players;
     array_t *processes;
     byte_t memory[MEM_SIZE];
+    size_t cycle;
 } arena_t;
 
 arena_t *arena_create(void);
 void arena_destroy(arena_t *arena);
 status_t arena_display_players(arena_t *arena);
 status_t arena_display_info(arena_t *arena);
+status_t arena_init_memory(arena_t *arena);
+int arena_get_value(arena_t *arena, size_t address, size_t size);
+void arena_set_value(arena_t *arena, size_t address, int value, size_t size);
+status_t arena_run(arena_t *arena);
+status_t arena_run_cycle(arena_t *arena);
+bool arena_check_winner(arena_t *arena);
+status_t arena_dump_memory(arena_t *arena);
 
 #endif /* !ARENA_H_ */

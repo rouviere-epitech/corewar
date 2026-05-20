@@ -53,7 +53,7 @@ static status_t parse_file(parse_ctx_t *ctx, int *i)
         ctx->current->number = ctx->arena->players->count;
     if (array_push(ctx->arena->players, ctx->current) == ERROR)
         return ERROR;
-    ctx->current = player_create();
+    ctx->current = player_create(ctx->current->number + 1);
     if (!ctx->current)
         return ERROR;
     *i += 1;

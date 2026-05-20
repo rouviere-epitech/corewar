@@ -6,9 +6,20 @@
 */
 #ifndef INSTRUCTION_H_
     #define INSTRUCTION_H_
-    #include "utils/array.h"
-    #include "arena/player.h"
-    #define MAX_ARGS_NUMBER 4
+    #include <stddef.h>
+    #include <stdint.h>
+    #include "main.h"
+    #include "arena/arena.h"
+    #include "arena/_contracts.h"
+    #define MAX_ARGS_COUNT 4
+
+    #define REG_SIZE 1
+    #define IND_SIZE 2
+    #define DIR_SIZE 4
+
+    #define REG_CODE 0b01
+    #define DIR_CODE 0b10
+    #define IND_CODE 0b11
 
 typedef enum instruction_type_e {
     INST_LIVE,
@@ -30,26 +41,34 @@ typedef enum instruction_type_e {
     INST_NONE
 } instruction_type_t;
 
-typedef enum arg_type_e {
-    ARG_REG,
-    ARG_DIR,
-    ARG_IND
-} arg_type_t;
+typedef int8_t reg_t;
+typedef int16_t direct_t;
+typedef int32_t indirect_t;
 
 typedef struct arg_s {
-    arg_type_t type;
-    char *value;
+    int type;
+    int value;
 } arg_t;
 
 typedef struct instruction_s {
-    instruction_type_t instruction_type;
-    array_t *args;
+    size_t address;
+    instruction_type_t type;
+    arg_t args[MAX_ARGS_COUNT];
+    size_t size;
 } instruction_t;
 
-arg_t *arg_create(arg_type_t type, const char *value);
+typedef struct op_exec_s {
+    instruction_type_t type;
+    status_t (*exec)(arena_t *arena, process_t *proc, instruction_t *inst);
+} op_exec_t;
 
-instruction_t *instruction_create(instruction_type_t type);
-status_t parse_instruction(byte_t instruction_byte, int fd, player_t *player);
+instruction_t *instruction_create(size_t address);
+status_t instruction_parse(arena_t *arena, instruction_t *instruction);
+status_t instruction_execute(arena_t *a, process_t *proc, instruction_t *inst);
+void instruction_destroy(instruction_t *instruction);
+status_t instruction_parse_arg_values(arena_t *arena,
+    instruction_t *instruction);
+int instruction_get_arg_value(arena_t *arena, process_t *process, arg_t *arg);
 void instruction_destroy(instruction_t *instruction);
 
 #endif /* !INSTRUCTION_H_ */
