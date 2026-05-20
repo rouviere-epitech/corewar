@@ -5,11 +5,13 @@
 ** Sets a value in the arena's memory at a given address
 */
 #include "arena/arena.h"
+#include "arena/process.h"
 
-void arena_set_value(arena_t *arena, size_t address, int value, size_t size)
+void arena_set_value(arena_t *arena, process_t *proc, size_t address, int value)
 {
-    for (size_t i = 0; i < size; i++) {
+    for (size_t i = 0; i < 4; i++) {
         arena->memory[(address + i) % MEM_SIZE]
-        = (value >> (8 * (size - i - 1))) & 0xFF;
+        = (value >> (8 * (4 - i - 1))) & 0xFF;
+        arena->editing_ids[(address + i) % MEM_SIZE] = proc ? proc->id : 0;
     }
 }

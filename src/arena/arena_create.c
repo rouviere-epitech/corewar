@@ -19,7 +19,9 @@ arena_t *arena_create(void)
     arena->dump_cycle = -1;
     arena->players = array_create((array_element_destroy_t)player_destroy);
     arena->processes = array_create((array_element_destroy_t)process_destroy);
-    for (size_t i = 0; i < MEM_SIZE; ++i)
+    for (size_t i = 0; i < MEM_SIZE; ++i) {
         arena->memory[i] = 0;
+        arena->editing_ids[i] = -1;
+    }
     return arena;
 }

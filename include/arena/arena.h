@@ -7,6 +7,8 @@
 
 #ifndef ARENA_H_
     #define ARENA_H_
+    #include <sys/types.h>
+    #include "arena/_contracts.h"
     #include "utils/array.h"
     #include "main.h"
     #define MEM_SIZE (sizeof(byte_t) * 6 * 1024)
@@ -17,6 +19,7 @@ typedef struct arena_s {
     array_t *players;
     array_t *processes;
     byte_t memory[MEM_SIZE];
+    ssize_t editing_ids[MEM_SIZE];
     size_t cycle;
 } arena_t;
 
@@ -26,7 +29,7 @@ status_t arena_display_players(arena_t *arena);
 status_t arena_display_info(arena_t *arena);
 status_t arena_init_memory(arena_t *arena);
 int arena_get_value(arena_t *arena, size_t address, size_t size);
-void arena_set_value(arena_t *arena, size_t address, int value, size_t size);
+void arena_set_value(arena_t *a, process_t *proc, size_t address, int value);
 status_t arena_run(arena_t *arena);
 status_t arena_run_cycle(arena_t *arena);
 bool arena_check_winner(arena_t *arena);

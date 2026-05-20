@@ -31,8 +31,8 @@ status_t process_exec_st(arena_t *arena, process_t *proc, instruction_t *inst)
         return SUCCESS;
     }
     arena_set_value(arena,
+        proc,
         wrap_address(proc->pc + inst->args[1].value % IDX_MOD),
-        value,
-        DIR_SIZE);
+        value);
     return SUCCESS;
 }

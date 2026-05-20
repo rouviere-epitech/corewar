@@ -27,6 +27,6 @@ status_t process_exec_sti(arena_t *arena, process_t *proc, instruction_t *inst)
     if (reg1 < 1 || reg1 > REG_NUMBER || arg2 == -1 || arg3 == -1)
         return ERROR;
     address = wrap_address(proc->pc + ((arg2 + arg3) % IDX_MOD));
-    arena_set_value(arena, address, proc->registers[reg1 - 1], DIR_SIZE);
+    arena_set_value(arena, proc, address, proc->registers[reg1 - 1]);
     return SUCCESS;
 }
