@@ -11,8 +11,7 @@
     #include "arena/player.h"
     #include "utils/array.h"
     #include "main.h"
-    #define MEM_SIZE (sizeof(byte_t) * 6 * 1024)
-    #define IDX_MOD 512
+    #include "op.h"
 
 typedef struct process_s process_t;
 

@@ -13,7 +13,7 @@
 
 static bool use_indexes(instruction_type_t type)
 {
-    op_t *op_table = get_op_table();
+    operation_t *op_table = get_op_table();
 
     for (size_t i = 0; op_table[i].name; i++) {
         if (op_table[i].type == type)
@@ -26,7 +26,7 @@ static size_t get_arg_size(instruction_t *instruction, size_t arg_index)
 {
     switch (instruction->args[arg_index].type) {
         case T_REG:
-            return REG_SIZE;
+            return REG_ID_SIZE;
         case T_DIR:
             return use_indexes(instruction->type) ? IND_SIZE : DIR_SIZE;
         case T_IND:

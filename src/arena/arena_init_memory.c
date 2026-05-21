@@ -84,7 +84,7 @@ static status_t reserve_explicit_addresses(arena_t *arena,
     for (size_t i = 0; i < arena->players->count; i++) {
         player = arena->players->data[i];
         if (!player || !player->content ||
-            player->header.prog_size > (int)MEM_SIZE)
+            player->header.prog_size > CHAMP_MAX_SIZE)
             return ERROR;
         if (player->load_address == -1)
             continue;
@@ -129,7 +129,7 @@ static status_t load_player_in_memory(arena_t *arena, size_t index,
 
     if (!player || !player->content)
         return ERROR;
-    if (player->header.prog_size > (int)MEM_SIZE)
+    if (player->header.prog_size > CHAMP_MAX_SIZE)
         return ERROR;
     process = process_create(player, arena->processes->count);
     if (!process)

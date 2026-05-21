@@ -10,10 +10,7 @@
     #include <stdbool.h>
     #include <stddef.h>
     #include "main.h"
-
-    #define PROG_NAME_LENGTH 128
-    #define COMMENT_LENGTH 2048
-    #define COREWAR_EXEC_MAGIC 0xea83f3
+    #include "op.h"
 
 typedef struct header_s {
     int magic;

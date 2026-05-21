@@ -21,5 +21,6 @@ typedef struct parse_ctx_s {
 
 status_t parse_data(int ac, char **av, arena_t *arena);
 parse_ctx_t *parse_ctx_create(int ac, char **av, arena_t *arena);
+status_t parse_file(parse_ctx_t *ctx, int *i);
 
 #endif /* !PARSER_H_ */

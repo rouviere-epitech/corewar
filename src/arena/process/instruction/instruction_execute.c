@@ -24,7 +24,7 @@ static const op_exec_t op_exec_table[] = {{INST_LIVE, process_exec_live},
     {INST_LLD, process_exec_lld},
     {INST_LLDI, process_exec_lldi},
     {INST_LFORK, process_exec_lfork},
-    {INST_PRINT, process_exec_print}};
+    {INST_AFF, process_exec_aff}};
 
 status_t instruction_execute(arena_t *arena,
     process_t *process,

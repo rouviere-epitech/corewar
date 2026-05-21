@@ -11,10 +11,6 @@
     #include "arena/arena.h"
     #include "arena/instruction.h"
     #include "arena/player.h"
-    #define REG_NUMBER 16
-    #define CYCLE_TO_DIE 1536
-    #define CYCLE_DELTA 5
-    #define NBR_LIVE 40
     #define MAX_CHECKS 10
 
 typedef struct process_s {
@@ -52,6 +48,6 @@ status_t process_exec_fork(arena_t *a, process_t *proc, instruction_t *inst);
 status_t process_exec_lld(arena_t *a, process_t *proc, instruction_t *inst);
 status_t process_exec_lldi(arena_t *a, process_t *proc, instruction_t *inst);
 status_t process_exec_lfork(arena_t *a, process_t *proc, instruction_t *inst);
-status_t process_exec_print(arena_t *a, process_t *proc, instruction_t *inst);
+status_t process_exec_aff(arena_t *a, process_t *proc, instruction_t *inst);
 
 #endif /* !PROCESS_H_ */

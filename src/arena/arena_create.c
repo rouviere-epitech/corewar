@@ -9,12 +9,8 @@
 #include "arena/process.h"
 #include "utils/array.h"
 
-arena_t *arena_create(void)
+static void init_arena_values(arena_t *arena)
 {
-    arena_t *arena = malloc(sizeof(arena_t));
-
-    if (arena == NULL)
-        return NULL;
     arena->cycle = 0;
     arena->dump_cycle = -1;
     arena->cycle_to_die = CYCLE_TO_DIE;
@@ -22,11 +18,36 @@ arena_t *arena_create(void)
     arena->checks_since_decrease = 0;
     arena->last_live_player = NULL;
     arena->last_check_cycle = 0;
-    arena->players = array_create((array_element_destroy_t)player_destroy);
-    arena->processes = array_create((array_element_destroy_t)process_destroy);
+}
+
+static void init_arena_memory(arena_t *arena)
+{
     for (size_t i = 0; i < MEM_SIZE; ++i) {
         arena->memory[i] = 0;
         arena->editing_ids[i] = -1;
     }
+}
+
+static status_t init_arena_arrays(arena_t *arena)
+{
+    arena->players = array_create((array_element_destroy_t)player_destroy);
+    arena->processes = array_create((array_element_destroy_t)process_destroy);
+    if (!arena->players || !arena->processes)
+        return ERROR;
+    return SUCCESS;
+}
+
+arena_t *arena_create(void)
+{
+    arena_t *arena = malloc(sizeof(arena_t));
+
+    if (arena == NULL)
+        return NULL;
+    init_arena_values(arena);
+    if (init_arena_arrays(arena) == ERROR) {
+        arena_destroy(arena);
+        return NULL;
+    }
+    init_arena_memory(arena);
     return arena;
 }

@@ -11,11 +11,10 @@
     #include <stddef.h>
     #include "main.h"
     #include "arena/arena.h"
-    #define MAX_ARGS_COUNT 4
+    #include "op.h"
+    #define MAX_ARGS_COUNT MAX_ARGS_NUMBER
 
-    #define REG_SIZE 1
-    #define IND_SIZE 2
-    #define DIR_SIZE 4
+    #define REG_ID_SIZE 1
 
     #define REG_CODE 0b01
     #define DIR_CODE 0b10
@@ -37,13 +36,13 @@ typedef enum instruction_type_e {
     INST_LLD,
     INST_LLDI,
     INST_LFORK,
-    INST_PRINT,
+    INST_AFF,
     INST_NONE
 } instruction_type_t;
 
 typedef int8_t reg_t;
-typedef int16_t direct_t;
-typedef int32_t indirect_t;
+typedef int32_t direct_t;
+typedef int16_t indirect_t;
 
 typedef struct arg_s {
     int type;
