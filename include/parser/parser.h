@@ -14,6 +14,7 @@
 typedef struct parse_ctx_s {
     arena_t *arena;
     player_t *current;
+    bool has_number;
     int ac;
     char **av;
 } parse_ctx_t;

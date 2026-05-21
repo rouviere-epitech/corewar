@@ -23,6 +23,7 @@ parse_ctx_t *parse_ctx_create(int ac, char **av, arena_t *arena)
         free(ctx);
         return NULL;
     }
+    ctx->has_number = false;
     ctx->ac = ac;
     ctx->av = av;
     return ctx;

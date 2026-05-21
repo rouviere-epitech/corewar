@@ -25,6 +25,9 @@ static status_t parse_prog_number(parse_ctx_t *ctx, int *i)
     if (*i + 1 >= ctx->ac)
         return ERROR;
     ctx->current->number = my_atoi(ctx->av[*i + 1]);
+    if (ctx->current->number <= 0)
+        return ERROR;
+    ctx->has_number = true;
     ctx->current->is_edited = true;
     *i += 2;
     return SUCCESS;
@@ -40,6 +43,27 @@ static status_t parse_load_adress(parse_ctx_t *ctx, int *i)
     return SUCCESS;
 }
 
+static bool player_number_exists(arena_t *arena, int number)
+{
+    player_t *player = NULL;
+
+    for (size_t i = 0; i < arena->players->count; i++) {
+        player = arena->players->data[i];
+        if (player && player->number == number)
+            return true;
+    }
+    return false;
+}
+
+static int get_next_available_number(arena_t *arena)
+{
+    int number = 1;
+
+    while (player_number_exists(arena, number))
+        number++;
+    return number;
+}
+
 static status_t parse_file(parse_ctx_t *ctx, int *i)
 {
     if (!ctx || !ctx->current)
@@ -49,13 +73,16 @@ static status_t parse_file(parse_ctx_t *ctx, int *i)
         return ERROR;
     if (player_load(ctx->current) != SUCCESS)
         return ERROR;
-    if (ctx->current->number == 0)
-        ctx->current->number = ctx->arena->players->count;
+    if (!ctx->has_number)
+        ctx->current->number = get_next_available_number(ctx->arena);
+    if (player_number_exists(ctx->arena, ctx->current->number))
+        return ERROR;
     if (array_push(ctx->arena->players, ctx->current) == ERROR)
         return ERROR;
-    ctx->current = player_create(ctx->current->number + 1);
+    ctx->current = player_create(0);
     if (!ctx->current)
         return ERROR;
+    ctx->has_number = false;
     *i += 1;
     return SUCCESS;
 }
