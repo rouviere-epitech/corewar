@@ -22,6 +22,6 @@ status_t process_exec_zjmp(arena_t *arena, process_t *proc, instruction_t *inst)
     (void)arena;
     if (proc->carry)
         proc->pc = wrap_address(
-            proc->pc + inst->args[0].value % IDX_MOD - inst->size);
+            (int)proc->pc + inst->args[0].value % IDX_MOD - (int)inst->size);
     return SUCCESS;
 }
