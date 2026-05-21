@@ -12,7 +12,7 @@
 static status_t wait_for_next_instruction(arena_t *arena, process_t *process)
 {
     unsigned char inst_code = arena->memory[process->pc % MEM_SIZE];
-    op_t *op_table = get_op_table();
+    operation_t *op_table = get_op_table();
 
     for (size_t i = 0; op_table[i].name; i++) {
         if (op_table[i].code == inst_code) {

@@ -26,10 +26,10 @@ status_t process_exec_live(arena_t *arena, process_t *proc, instruction_t *inst)
     int player_number = instruction_get_arg_value(arena, proc, &inst->args[0]);
     player_t *player = get_player_by_number(arena, player_number);
 
-    proc->last_live_cycle = arena->cycle;
     arena->live_count++;
     if (!player)
         return SUCCESS;
+    proc->last_live_cycle = arena->cycle;
     player->last_live_cycle = arena->cycle;
     arena->last_live_player = player;
     my_putstr("The player ");

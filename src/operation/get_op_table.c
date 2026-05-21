@@ -7,7 +7,7 @@
 #include <unistd.h>
 #include "operation.h"
 
-static const op_t op_table[] = {{"none", INST_NONE, 0, {0}, 0, 1, false},
+static const operation_t op_table[] = {{"none", INST_NONE, 0, {0}, 0, 1, false},
     {"live", INST_LIVE, 1, {T_DIR}, 1, 10, false},
     {"ld", INST_LD, 2, {T_DIR | T_IND, T_REG}, 2, 5, false},
     {"st", INST_ST, 2, {T_REG, T_REG | T_IND}, 3, 5, false},
@@ -23,10 +23,10 @@ static const op_t op_table[] = {{"none", INST_NONE, 0, {0}, 0, 1, false},
     {"lld", INST_LLD, 2, {T_DIR | T_IND, T_REG}, 13, 10, false},
     {"lldi", INST_LLDI, 3, {T_MIXED, T_REG | T_DIR, T_REG}, 14, 50, true},
     {"lfork", INST_LFORK, 1, {T_DIR}, 15, 1000, true},
-    {"print", INST_PRINT, 1, {T_REG}, 16, 2, false},
+    {"aff", INST_AFF, 1, {T_REG}, 16, 2, false},
     {NULL, -1, 0, {0}, 0, 0, false}};
 
-op_t *get_op_table(void)
+operation_t *get_op_table(void)
 {
-    return (op_t *)op_table;
+    return (operation_t *)op_table;
 }

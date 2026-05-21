@@ -10,9 +10,9 @@
 #include "arena/instruction.h"
 #include "operation.h"
 
-static op_t *get_instruction_op(byte_t inst_code)
+static operation_t *get_instruction_op(byte_t inst_code)
 {
-    op_t *op_table = get_op_table();
+    operation_t *op_table = get_op_table();
 
     for (size_t i = 0; op_table[i].name; i++) {
         if (op_table[i].code == inst_code)
@@ -38,7 +38,8 @@ static void parse_coding_byte(arena_t *arena, instruction_t *instruction)
     }
 }
 
-static status_t validate_instruction_args(instruction_t *instruction, op_t *op)
+static status_t validate_instruction_args(instruction_t *instruction,
+    operation_t *op)
 {
     if (instruction == NULL || op == NULL)
         return ERROR;
@@ -72,7 +73,7 @@ static status_t parse_instruction_arg_types(arena_t *arena,
 status_t instruction_parse(arena_t *arena, instruction_t *instruction)
 {
     byte_t inst_code = 0;
-    op_t *op = NULL;
+    operation_t *op = NULL;
 
     if (!arena || !instruction)
         return ERROR;

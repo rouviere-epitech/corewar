@@ -15,11 +15,15 @@ static status_t parse_dump(parse_ctx_t *ctx, int *i)
 {
     int dump_cycle = 0;
 
-    if (*i + 1 >= ctx->ac)
+    if (*i + 1 >= ctx->ac) {
+        my_putstr_error("Missing -dump value.\n");
         return ERROR;
+    }
     if (my_str_to_int(ctx->av[*i + 1], &dump_cycle) == ERROR ||
-        dump_cycle < 0)
+        dump_cycle < 0) {
+        my_putstr_error("Invalid -dump value.\n");
         return ERROR;
+    }
     ctx->arena->dump_cycle = dump_cycle;
     *i += 2;
     return SUCCESS;
@@ -29,10 +33,14 @@ static status_t parse_prog_number(parse_ctx_t *ctx, int *i)
 {
     int number = 0;
 
-    if (*i + 1 >= ctx->ac)
+    if (*i + 1 >= ctx->ac) {
+        my_putstr_error("Missing -n value.\n");
         return ERROR;
-    if (my_str_to_int(ctx->av[*i + 1], &number) == ERROR || number <= 0)
+    }
+    if (my_str_to_int(ctx->av[*i + 1], &number) == ERROR || number <= 0) {
+        my_putstr_error("Invalid -n value.\n");
         return ERROR;
+    }
     ctx->current->number = number;
     ctx->has_number = true;
     ctx->current->is_edited = true;
@@ -44,57 +52,17 @@ static status_t parse_load_adress(parse_ctx_t *ctx, int *i)
 {
     int address = 0;
 
-    if (*i + 1 >= ctx->ac)
+    if (*i + 1 >= ctx->ac) {
+        my_putstr_error("Missing -a value.\n");
         return ERROR;
-    if (my_str_to_int(ctx->av[*i + 1], &address) == ERROR)
+    }
+    if (my_str_to_int(ctx->av[*i + 1], &address) == ERROR) {
+        my_putstr_error("Invalid -a value.\n");
         return ERROR;
+    }
     ctx->current->load_address = address;
     ctx->current->is_edited = true;
     *i += 2;
-    return SUCCESS;
-}
-
-static bool player_number_exists(arena_t *arena, int number)
-{
-    player_t *player = NULL;
-
-    for (size_t i = 0; i < arena->players->count; i++) {
-        player = arena->players->data[i];
-        if (player && player->number == number)
-            return true;
-    }
-    return false;
-}
-
-static int get_next_available_number(arena_t *arena)
-{
-    int number = 1;
-
-    while (player_number_exists(arena, number))
-        number++;
-    return number;
-}
-
-static status_t parse_file(parse_ctx_t *ctx, int *i)
-{
-    if (!ctx || !ctx->current)
-        return ERROR;
-    ctx->current->filename = my_strdup(ctx->av[*i]);
-    if (!ctx->current->filename)
-        return ERROR;
-    if (player_load(ctx->current) != SUCCESS)
-        return ERROR;
-    if (!ctx->has_number)
-        ctx->current->number = get_next_available_number(ctx->arena);
-    if (player_number_exists(ctx->arena, ctx->current->number))
-        return ERROR;
-    if (array_push(ctx->arena->players, ctx->current) == ERROR)
-        return ERROR;
-    ctx->current = player_create(0);
-    if (!ctx->current)
-        return ERROR;
-    ctx->has_number = false;
-    *i += 1;
     return SUCCESS;
 }
 
@@ -113,31 +81,37 @@ static void free_context(parse_ctx_t *ctx)
 {
     if (ctx) {
         if (ctx->current)
-            free(ctx->current);
+            player_destroy(ctx->current);
         free(ctx);
     }
+}
+
+static status_t parse_all_args(parse_ctx_t *ctx)
+{
+    int i = 1;
+
+    while (i < ctx->ac) {
+        if (parse_loop(ctx, &i) != SUCCESS)
+            return ERROR;
+    }
+    if (ctx->current->is_edited == true) {
+        my_putstr_error("Missing champion after option.\n");
+        return ERROR;
+    }
+    return SUCCESS;
 }
 
 status_t parse_data(int ac, char **av, arena_t *arena)
 {
     parse_ctx_t *ctx = NULL;
-    int i = 1;
+    status_t status = SUCCESS;
 
     if (arena == NULL)
         return ERROR;
     ctx = parse_ctx_create(ac, av, arena);
     if (ctx == NULL)
         return ERROR;
-    while (i < ctx->ac) {
-        if (parse_loop(ctx, &i) != SUCCESS) {
-            free_context(ctx);
-            return ERROR;
-        }
-    }
-    if (ctx->current->is_edited == true) {
-        free_context(ctx);
-        return ERROR;
-    }
+    status = parse_all_args(ctx);
     free_context(ctx);
-    return SUCCESS;
+    return status;
 }
