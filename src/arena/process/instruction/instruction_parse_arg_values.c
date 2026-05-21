@@ -38,7 +38,7 @@ static size_t get_arg_size(instruction_t *instruction, size_t arg_index)
 status_t instruction_parse_arg_values(arena_t *arena,
     instruction_t *instruction)
 {
-    size_t address = instruction->address + instruction->size % MEM_SIZE;
+    size_t address = (instruction->address + instruction->size) % MEM_SIZE;
     size_t arg_size = 0;
 
     for (int i = 0; i < MAX_ARGS_COUNT; i++) {
@@ -46,7 +46,7 @@ status_t instruction_parse_arg_values(arena_t *arena,
             continue;
         arg_size = get_arg_size(instruction, i);
         instruction->args[i].value = arena_get_value(arena, address, arg_size);
-        address += arg_size;
+        address = (address + arg_size) % MEM_SIZE;
         instruction->size += arg_size;
     }
     return SUCCESS;
