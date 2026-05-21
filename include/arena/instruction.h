@@ -70,6 +70,8 @@ status_t instruction_parse_arg_values(arena_t *arena,
     instruction_t *instruction);
 bool instruction_is_arg_valid(arg_t *arg);
 int instruction_get_arg_value(arena_t *arena, process_t *process, arg_t *arg);
+int instruction_get_arg_value_indexed(arena_t *arena, process_t *process,
+    arg_t *arg, bool indexed);
 void instruction_destroy(instruction_t *instruction);
 
 #endif /* !INSTRUCTION_H_ */

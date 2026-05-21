@@ -28,8 +28,10 @@ status_t process_exec_lldi(arena_t *arena, process_t *proc, instruction_t *inst)
         !instruction_is_arg_valid(&inst->args[0]) ||
         !instruction_is_arg_valid(&inst->args[1]))
         return ERROR;
-    arg1 = instruction_get_arg_value(arena, proc, &inst->args[0]);
-    arg2 = instruction_get_arg_value(arena, proc, &inst->args[1]);
+    arg1 = instruction_get_arg_value_indexed(arena, proc, &inst->args[0],
+        false);
+    arg2 = instruction_get_arg_value_indexed(arena, proc, &inst->args[1],
+        false);
     address = wrap_address((int)proc->pc + arg1 + arg2);
     proc->registers[reg3 - 1] = arena_get_value(arena, address, DIR_SIZE);
     proc->carry = proc->registers[reg3 - 1] == 0;

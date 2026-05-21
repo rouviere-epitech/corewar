@@ -46,10 +46,11 @@ static void update_cycle_to_die(arena_t *arena)
     arena->checks_since_decrease++;
 }
 
-static status_t update_status(arena_t *arena)
+static status_t update_status(arena_t *arena, bool *checked_lives)
 {
     if (!arena || !arena->processes)
         return ERROR;
+    *checked_lives = false;
     if (!should_check_lives(arena))
         return SUCCESS;
     if (remove_dead_processes(arena) == ERROR)
@@ -57,6 +58,7 @@ static status_t update_status(arena_t *arena)
     update_cycle_to_die(arena);
     arena->live_count = 0;
     arena->last_check_cycle = arena->cycle;
+    *checked_lives = true;
     return SUCCESS;
 }
 
@@ -71,35 +73,15 @@ static void display_winner(player_t *player)
     my_putstr(")has won.\n");
 }
 
-static player_t *get_remaining_player(arena_t *arena)
-{
-    player_t *player = NULL;
-    process_t *process = NULL;
-
-    for (size_t i = 0; i < arena->processes->count; i++) {
-        process = arena->processes->data[i];
-        if (player && process->owner != player)
-            return NULL;
-        player = process->owner;
-    }
-    return player;
-}
-
 bool arena_check_winner(arena_t *arena)
 {
-    player_t *player = NULL;
+    bool checked_lives = false;
 
-    if (!arena || !arena->processes || update_status(arena) == ERROR)
+    if (!arena || !arena->processes ||
+        update_status(arena, &checked_lives) == ERROR)
         return false;
-    if (arena->processes->count == 0) {
-        display_winner(arena->last_live_player);
-        return true;
-    }
-    player = get_remaining_player(arena);
-    if (!player)
+    if (!checked_lives || arena->processes->count != 0)
         return false;
-    if (arena->last_live_player)
-        player = arena->last_live_player;
-    display_winner(player);
+    display_winner(arena->last_live_player);
     return true;
 }

@@ -10,7 +10,8 @@
 
 status_t process_exec_lld(arena_t *arena, process_t *proc, instruction_t *inst)
 {
-    int value = instruction_get_arg_value(arena, proc, &inst->args[0]);
+    int value = instruction_get_arg_value_indexed(arena, proc,
+        &inst->args[0], false);
     int reg = inst->args[1].value;
 
     if (reg < 1 || reg > REG_NUMBER)

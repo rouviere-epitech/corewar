@@ -13,20 +13,27 @@
 
 static status_t parse_dump(parse_ctx_t *ctx, int *i)
 {
+    int dump_cycle = 0;
+
     if (*i + 1 >= ctx->ac)
         return ERROR;
-    ctx->arena->dump_cycle = my_atoi(ctx->av[*i + 1]);
+    if (my_str_to_int(ctx->av[*i + 1], &dump_cycle) == ERROR ||
+        dump_cycle < 0)
+        return ERROR;
+    ctx->arena->dump_cycle = dump_cycle;
     *i += 2;
     return SUCCESS;
 }
 
 static status_t parse_prog_number(parse_ctx_t *ctx, int *i)
 {
+    int number = 0;
+
     if (*i + 1 >= ctx->ac)
         return ERROR;
-    ctx->current->number = my_atoi(ctx->av[*i + 1]);
-    if (ctx->current->number <= 0)
+    if (my_str_to_int(ctx->av[*i + 1], &number) == ERROR || number <= 0)
         return ERROR;
+    ctx->current->number = number;
     ctx->has_number = true;
     ctx->current->is_edited = true;
     *i += 2;
@@ -35,9 +42,13 @@ static status_t parse_prog_number(parse_ctx_t *ctx, int *i)
 
 static status_t parse_load_adress(parse_ctx_t *ctx, int *i)
 {
+    int address = 0;
+
     if (*i + 1 >= ctx->ac)
         return ERROR;
-    ctx->current->load_address = my_atoi(ctx->av[*i + 1]);
+    if (my_str_to_int(ctx->av[*i + 1], &address) == ERROR)
+        return ERROR;
+    ctx->current->load_address = address;
     ctx->current->is_edited = true;
     *i += 2;
     return SUCCESS;
