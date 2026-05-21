@@ -11,9 +11,11 @@
 
 status_t display_too_few_arguments(void);
 status_t display_usage(void);
+status_t display_usage_error(void);
 int swap_endian(int n);
 size_t my_strlen(const char *str);
 int my_putstr(const char *str);
+int my_putstr_error(const char *str);
 int my_strcmp(const char *s1, const char *s2);
 char *read_file(int fd);
 int my_atoi(const char *str);

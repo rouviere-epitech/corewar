@@ -14,3 +14,10 @@ status_t my_putstr(char const *str)
         return ERROR;
     return SUCCESS;
 }
+
+status_t my_putstr_error(char const *str)
+{
+    if (write(2, str, my_strlen(str)) < 0)
+        return ERROR;
+    return SUCCESS;
+}

@@ -73,6 +73,15 @@ static void display_winner(player_t *player)
     my_putstr(")has won.\n");
 }
 
+static player_t *get_winner(arena_t *arena)
+{
+    if (arena->last_live_player)
+        return arena->last_live_player;
+    if (!arena->players || arena->players->count == 0)
+        return NULL;
+    return arena->players->data[0];
+}
+
 bool arena_check_winner(arena_t *arena)
 {
     bool checked_lives = false;
@@ -82,6 +91,6 @@ bool arena_check_winner(arena_t *arena)
         return false;
     if (!checked_lives || arena->processes->count != 0)
         return false;
-    display_winner(arena->last_live_player);
+    display_winner(get_winner(arena));
     return true;
 }
