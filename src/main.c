@@ -19,12 +19,11 @@ static status_t init_game(int ac, char **av)
         return ERROR;
     }
     if (arena->players->count < 2) {
-        my_putstr("Not enough players to start the game.\n");
+        my_putstr_error("Not enough players to start the game.\n");
         arena_destroy(arena);
         return ERROR;
     }
-    if (arena_display_info(arena) != SUCCESS
-        || arena_init_memory(arena) != SUCCESS || arena_run(arena) != SUCCESS) {
+    if (arena_init_memory(arena) != SUCCESS || arena_run(arena) != SUCCESS) {
         arena_destroy(arena);
         return ERROR;
     }

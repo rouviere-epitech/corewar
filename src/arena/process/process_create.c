@@ -16,6 +16,7 @@ process_t *process_create(player_t *player, size_t id)
     process->id = id;
     process->owner = player;
     process->pc = 0;
+    process->last_live_cycle = 0;
     process->carry = 0;
     process->cycles_to_wait = -1;
     process->alive = true;

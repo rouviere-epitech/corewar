@@ -6,11 +6,11 @@
 */
 #ifndef INSTRUCTION_H_
     #define INSTRUCTION_H_
-    #include <stddef.h>
     #include <stdint.h>
+    #include <stdbool.h>
+    #include <stddef.h>
     #include "main.h"
     #include "arena/arena.h"
-    #include "arena/_contracts.h"
     #define MAX_ARGS_COUNT 4
 
     #define REG_SIZE 1
@@ -68,7 +68,10 @@ status_t instruction_execute(arena_t *a, process_t *proc, instruction_t *inst);
 void instruction_destroy(instruction_t *instruction);
 status_t instruction_parse_arg_values(arena_t *arena,
     instruction_t *instruction);
+bool instruction_is_arg_valid(arg_t *arg);
 int instruction_get_arg_value(arena_t *arena, process_t *process, arg_t *arg);
+int instruction_get_arg_value_indexed(arena_t *arena, process_t *process,
+    arg_t *arg, bool indexed);
 void instruction_destroy(instruction_t *instruction);
 
 #endif /* !INSTRUCTION_H_ */

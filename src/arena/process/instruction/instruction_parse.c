@@ -10,6 +10,17 @@
 #include "arena/instruction.h"
 #include "operation.h"
 
+static op_t *get_instruction_op(byte_t inst_code)
+{
+    op_t *op_table = get_op_table();
+
+    for (size_t i = 0; op_table[i].name; i++) {
+        if (op_table[i].code == inst_code)
+            return &op_table[i];
+    }
+    return NULL;
+}
+
 static void parse_coding_byte(arena_t *arena, instruction_t *instruction)
 {
     size_t address = (instruction->address + 1) % MEM_SIZE;
@@ -27,6 +38,23 @@ static void parse_coding_byte(arena_t *arena, instruction_t *instruction)
     }
 }
 
+static status_t validate_instruction_args(instruction_t *instruction, op_t *op)
+{
+    if (instruction == NULL || op == NULL)
+        return ERROR;
+    for (size_t i = 0; i < op->arg_count; i++) {
+        if (instruction->args[i].type == 0)
+            return ERROR;
+        if ((instruction->args[i].type & op->arg_types[i]) == 0)
+            return ERROR;
+    }
+    for (size_t i = op->arg_count; i < MAX_ARGS_COUNT; i++) {
+        if (instruction->args[i].type != 0)
+            return ERROR;
+    }
+    return SUCCESS;
+}
+
 static status_t parse_instruction_arg_types(arena_t *arena,
     instruction_t *instruction)
 {
@@ -41,28 +69,22 @@ static status_t parse_instruction_arg_types(arena_t *arena,
     return SUCCESS;
 }
 
-instruction_type_t get_instruction_type(byte_t inst_code)
-{
-    op_t *op_table = get_op_table();
-
-    for (size_t i = 0; op_table[i].name; i++) {
-        if (op_table[i].code == inst_code)
-            return op_table[i].type;
-    }
-    return INST_NONE;
-}
-
 status_t instruction_parse(arena_t *arena, instruction_t *instruction)
 {
-    byte_t inst_code = arena->memory[instruction->address % MEM_SIZE];
+    byte_t inst_code = 0;
+    op_t *op = NULL;
 
     if (!arena || !instruction)
         return ERROR;
-    instruction->type = get_instruction_type(inst_code);
-    if (instruction->type == INST_NONE)
+    inst_code = arena->memory[instruction->address % MEM_SIZE];
+    op = get_instruction_op(inst_code);
+    if (op == NULL || op->type == INST_NONE)
         return ERROR;
+    instruction->type = op->type;
     instruction->size++;
     if (parse_instruction_arg_types(arena, instruction) != SUCCESS)
+        return ERROR;
+    if (validate_instruction_args(instruction, op) != SUCCESS)
         return ERROR;
     return instruction_parse_arg_values(arena, instruction);
 }

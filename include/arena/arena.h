@@ -8,19 +8,26 @@
 #ifndef ARENA_H_
     #define ARENA_H_
     #include <sys/types.h>
-    #include "arena/_contracts.h"
+    #include "arena/player.h"
     #include "utils/array.h"
     #include "main.h"
     #define MEM_SIZE (sizeof(byte_t) * 6 * 1024)
     #define IDX_MOD 512
 
+typedef struct process_s process_t;
+
 typedef struct arena_s {
     int dump_cycle;
+    int cycle_to_die;
+    int live_count;
+    int checks_since_decrease;
     array_t *players;
     array_t *processes;
+    player_t *last_live_player;
     byte_t memory[MEM_SIZE];
     ssize_t editing_ids[MEM_SIZE];
     size_t cycle;
+    size_t last_check_cycle;
 } arena_t;
 
 arena_t *arena_create(void);
