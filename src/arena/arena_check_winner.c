@@ -68,7 +68,7 @@ static void display_winner(player_t *player)
     my_put_nbr(player->number);
     my_putstr("(");
     my_putstr(player->header.prog_name);
-    my_putstr(") has won.\n");
+    my_putstr(")has won.\n");
 }
 
 static player_t *get_remaining_player(arena_t *arena)

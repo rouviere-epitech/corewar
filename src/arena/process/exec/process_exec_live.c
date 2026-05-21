@@ -36,6 +36,6 @@ status_t process_exec_live(arena_t *arena, process_t *proc, instruction_t *inst)
     my_put_nbr(player->number);
     my_putstr("(");
     my_putstr(player->header.prog_name);
-    my_putstr(") is alive.\n");
+    my_putstr(")is alive.\n");
     return SUCCESS;
 }
