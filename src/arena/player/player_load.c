@@ -32,7 +32,7 @@ static status_t player_parse_header(player_t *player, int fd)
 
 static status_t player_save_content(player_t *player, int fd)
 {
-    char buffer[1] = {0};
+    char buffer[1];
 
     player->content = malloc(sizeof(byte_t) * player->header.prog_size);
     if (player->content == NULL)

@@ -47,6 +47,12 @@ static void mark_range(bool occupied[MEM_SIZE], size_t address, size_t size)
         occupied[(address + i) % MEM_SIZE] = true;
 }
 
+static void init_occupied(bool occupied[MEM_SIZE])
+{
+    for (size_t i = 0; i < MEM_SIZE; i++)
+        occupied[i] = false;
+}
+
 static status_t find_free_address(bool occupied[MEM_SIZE],
     struct address_search_s *search)
 {
@@ -97,7 +103,7 @@ static status_t reserve_auto_addresses(arena_t *arena,
     player_t *player = NULL;
     size_t preferred = 0;
     size_t step = MEM_SIZE / arena->players->count;
-    struct address_search_s search = {0};
+    struct address_search_s search;
 
     if (step == 0)
         step = 1;
@@ -137,11 +143,12 @@ static status_t load_player_in_memory(arena_t *arena, size_t index,
 
 status_t arena_init_memory(arena_t *arena)
 {
-    bool occupied[MEM_SIZE] = {0};
+    bool occupied[MEM_SIZE];
     size_t addresses[arena && arena->players ? arena->players->count : 1];
 
     if (!arena || !arena->players || arena->players->count == 0)
         return ERROR;
+    init_occupied(occupied);
     if (reserve_explicit_addresses(arena, occupied, addresses) == ERROR ||
         reserve_auto_addresses(arena, occupied, addresses) == ERROR)
         return ERROR;
