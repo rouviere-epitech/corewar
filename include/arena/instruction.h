@@ -10,7 +10,6 @@
     #include <stdint.h>
     #include "main.h"
     #include "arena/arena.h"
-    #include "arena/_contracts.h"
     #define MAX_ARGS_COUNT 4
 
     #define REG_SIZE 1

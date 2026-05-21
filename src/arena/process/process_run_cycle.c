@@ -29,6 +29,8 @@ status_t process_run_cycle(arena_t *arena, process_t *process)
 {
     if (!arena || !process)
         return ERROR;
+    if (!process->alive)
+        return SUCCESS;
     if (process->cycles_to_wait == -1) {
         if (wait_for_next_instruction(arena, process) != SUCCESS)
             return SUCCESS;

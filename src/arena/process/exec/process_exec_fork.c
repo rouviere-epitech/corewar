@@ -24,6 +24,7 @@ status_t process_exec_fork(arena_t *arena, process_t *proc, instruction_t *inst)
     if (!child)
         return ERROR;
     child->pc = wrap_address(proc->pc + (inst->args[0].value % IDX_MOD));
+    child->last_live_cycle = proc->last_live_cycle;
     child->carry = proc->carry;
     for (size_t i = 0; i < REG_NUMBER; i++)
         child->registers[i] = proc->registers[i];
