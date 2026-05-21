@@ -15,15 +15,17 @@ static status_t init_game(int ac, char **av)
 
     arena = arena_create();
     if (arena == NULL || parse_data(ac, av, arena) != SUCCESS) {
+        my_putstr_fd("Invalid arguments or champion.\n", 2);
         arena_destroy(arena);
         return ERROR;
     }
     if (arena->players->count < 2) {
-        my_putstr("Not enough players to start the game.\n");
+        my_putstr_fd("Not enough players to start the game.\n", 2);
         arena_destroy(arena);
         return ERROR;
     }
     if (arena_init_memory(arena) != SUCCESS || arena_run(arena) != SUCCESS) {
+        my_putstr_fd("Corewar execution failed.\n", 2);
         arena_destroy(arena);
         return ERROR;
     }

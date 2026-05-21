@@ -9,15 +9,20 @@
     #include <stdbool.h>
     #include "arena/arena.h"
 
-    #define BONUS_DEFAULT_CYCLES 5000
-    #define BONUS_RENDER_STEP 25
     #define BONUS_GRID_WIDTH 96
+    #define BONUS_MIN_SPEED 1
+    #define BONUS_MAX_SPEED 256
 
-status_t bonus_render(arena_t *arena);
+typedef struct bonus_state_s {
+    bool should_stop;
+    int cycles_per_frame;
+} bonus_state_t;
+
+status_t bonus_render(arena_t *arena, bonus_state_t *state);
 status_t bonus_init_display(void);
 void bonus_close_display(void);
 void bonus_wait_frame(void);
-bool bonus_should_stop(void);
+void bonus_handle_input(bonus_state_t *state);
 bool bonus_has_alive_process(arena_t *arena);
 bool bonus_has_single_player_alive(arena_t *arena);
 status_t bonus_display_usage(void);

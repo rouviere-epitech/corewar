@@ -9,13 +9,6 @@
 #include "parser/parser.h"
 #include "utils/utils.h"
 
-static int get_max_cycles(arena_t *arena)
-{
-    if (arena->dump_cycle >= 0)
-        return arena->dump_cycle;
-    return BONUS_DEFAULT_CYCLES;
-}
-
 static status_t init_bonus_arena(int ac, char **av, arena_t **arena)
 {
     *arena = arena_create();
@@ -28,27 +21,44 @@ static status_t init_bonus_arena(int ac, char **av, arena_t **arena)
     return arena_init_memory(*arena);
 }
 
+static bool simulation_is_frozen(arena_t *arena)
+{
+    if (!bonus_has_alive_process(arena))
+        return true;
+    return bonus_has_single_player_alive(arena);
+}
+
+static status_t run_one_cycle(arena_t *arena)
+{
+    if (simulation_is_frozen(arena))
+        return SUCCESS;
+    return arena_run_cycle(arena);
+}
+
+static status_t run_frame(arena_t *arena, bonus_state_t *state)
+{
+    for (int i = 0; i < state->cycles_per_frame; i++)
+        if (run_one_cycle(arena) == ERROR)
+            return ERROR;
+    if (bonus_render(arena, state) == ERROR)
+        return ERROR;
+    bonus_wait_frame();
+    return SUCCESS;
+}
+
 static status_t run_bonus(arena_t *arena)
 {
-    int max_cycles = get_max_cycles(arena);
+    bonus_state_t state = {false, 1};
 
     arena->dump_cycle = -1;
-    if (bonus_render(arena) == ERROR)
+    if (bonus_render(arena, &state) == ERROR)
         return ERROR;
-    while ((int)arena->cycle < max_cycles && bonus_has_alive_process(arena)) {
-        if (bonus_should_stop())
-            break;
-        if (arena_run_cycle(arena) == ERROR)
+    while (!state.should_stop) {
+        bonus_handle_input(&state);
+        if (run_frame(arena, &state) == ERROR)
             return ERROR;
-        if (arena->cycle % BONUS_RENDER_STEP == 0
-            && bonus_render(arena) == ERROR)
-            return ERROR;
-        if (arena->cycle % BONUS_RENDER_STEP == 0)
-            bonus_wait_frame();
-        if (bonus_has_single_player_alive(arena))
-            break;
     }
-    return bonus_render(arena);
+    return bonus_render(arena, &state);
 }
 
 status_t main(int ac, char **av)

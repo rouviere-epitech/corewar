@@ -7,11 +7,12 @@
 NAME = corewar
 
 CC = epiclang
-CFLAGS = -W -Wall -Wextra -Iinclude -g3 -fno-stack-protector
+CFLAGS = -W -Wall -Wextra -Iinclude -g3 -fno-stack-protector -MMD -MP
 
 SRC = $(shell find src -type f -name "*.c")
 
 OBJ = $(SRC:.c=.o)
+DEP = $(OBJ:.o=.d)
 
 all: $(NAME)
 
@@ -23,6 +24,7 @@ $(NAME): $(OBJ)
 
 clean:
 	$(RM) $(OBJ)
+	$(RM) $(DEP)
 
 fclean: clean
 	$(RM) $(NAME)
@@ -30,3 +32,5 @@ fclean: clean
 re: fclean all
 
 .PHONY: all clean fclean re
+
+-include $(DEP)

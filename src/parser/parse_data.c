@@ -11,28 +11,6 @@
 #include "parser/parser.h"
 #include "utils/utils.h"
 
-static bool parse_number(char *str, int *value)
-{
-    int i = 0;
-    int sign = 1;
-    int result = 0;
-
-    if (!str || !value)
-        return false;
-    if (str[i] == '-')
-        sign = -1;
-    if (str[i] == '-' || str[i] == '+')
-        i++;
-    if (str[i] == '\0')
-        return false;
-    for (; str[i] != '\0'; i++) {
-        if (str[i] < '0' || str[i] > '9')
-            return false;
-        result = result * 10 + str[i] - '0';
-    }
-    *value = result * sign;
-    return true;
-}
 
 static status_t parse_dump(parse_ctx_t *ctx, int *i)
 {

@@ -9,9 +9,9 @@
 
 status_t display_too_few_arguments(void)
 {
-    if (my_putstr("Too few arguments.\n") != SUCCESS)
+    if (my_putstr_fd("Too few arguments.\n", 2) != SUCCESS)
         return ERROR;
-    if (display_usage() != SUCCESS)
+    if (display_usage_fd(2) != SUCCESS)
         return ERROR;
     return SUCCESS;
 }

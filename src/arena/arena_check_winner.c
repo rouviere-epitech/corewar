@@ -45,22 +45,33 @@ static void display_winner(player_t *player)
     my_putstr(")has won.\n");
 }
 
+static player_t *select_winner(arena_t *arena, player_t *remaining)
+{
+    if (arena->last_live_player)
+        return arena->last_live_player;
+    return remaining;
+}
+
 bool arena_check_winner(arena_t *arena)
 {
     player_t *player = NULL;
+    player_t *winner = NULL;
+    bool alive = false;
 
     if (!arena || !arena->processes)
         return false;
     player = get_remaining_player(arena);
-    if (player && has_alive_process(arena)) {
-        display_winner(player);
+    alive = has_alive_process(arena);
+    if (player && alive) {
+        winner = select_winner(arena, player);
+        display_winner(winner);
         return true;
     }
-    if (!has_alive_process(arena) && arena->last_live_player) {
-        display_winner(arena->last_live_player);
+    if (!alive && arena->last_live_player) {
+        display_winner(select_winner(arena, player));
         return true;
     }
-    if (!has_alive_process(arena))
+    if (!alive)
         return true;
     return false;
 }

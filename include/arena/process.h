@@ -13,7 +13,7 @@
     #include "arena/player.h"
     #define REG_NUMBER 16
     #define CYCLE_TO_DIE 1536
-    #define CYCLE_DELTA 50
+    #define CYCLE_DELTA 5
     #define NBR_LIVE 40
 
 typedef struct process_s {

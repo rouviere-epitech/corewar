@@ -39,14 +39,26 @@ void bonus_close_display(void)
     endwin();
 }
 
-bool bonus_should_stop(void)
+static void update_speed(bonus_state_t *state, int input)
+{
+    if (input == KEY_RIGHT && state->cycles_per_frame < BONUS_MAX_SPEED)
+        state->cycles_per_frame *= 2;
+    if (input == KEY_LEFT && state->cycles_per_frame > BONUS_MIN_SPEED)
+        state->cycles_per_frame /= 2;
+}
+
+void bonus_handle_input(bonus_state_t *state)
 {
     int input = getch();
 
-    return input == 'q' || input == 'Q';
+    if (!state)
+        return;
+    if (input == 'q' || input == 'Q')
+        state->should_stop = true;
+    update_speed(state, input);
 }
 
 void bonus_wait_frame(void)
 {
-    napms(30);
+    napms(35);
 }

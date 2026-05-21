@@ -4,13 +4,10 @@
 ** File description:
 ** Prints a string to stdout
 */
-#include <unistd.h>
 #include "main.h"
 #include "utils/utils.h"
 
 status_t my_putstr(char const *str)
 {
-    if (write(1, str, my_strlen(str)) < 0)
-        return ERROR;
-    return SUCCESS;
+    return my_putstr_fd(str, 1);
 }

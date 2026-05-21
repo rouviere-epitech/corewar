@@ -65,21 +65,23 @@ static void draw_players(arena_t *arena)
         draw_player(arena->players->data[i], 3 + i);
 }
 
-static void draw_header(arena_t *arena)
+static void draw_header(arena_t *arena, bonus_state_t *state)
 {
     mvprintw(0, 0, "COREWAR BONUS - ncurses arena");
     mvprintw(1, 0, "cycle=%zu cycle_to_die=%d live_count=%d processes=%zu",
         arena->cycle, arena->cycle_to_die,
         arena->live_count, arena->processes->count);
-    mvprintw(2, 0, "q: quit | #: byte owned/written | reverse: process PC");
+    mvprintw(2, 0,
+        "left: slower | right: faster | q: quit | speed=%d cycles/frame",
+        state->cycles_per_frame);
 }
 
-status_t bonus_render(arena_t *arena)
+status_t bonus_render(arena_t *arena, bonus_state_t *state)
 {
-    if (!arena)
+    if (!arena || !state)
         return ERROR;
     erase();
-    draw_header(arena);
+    draw_header(arena, state);
     draw_players(arena);
     draw_grid(arena, 4 + arena->players->count);
     refresh();
