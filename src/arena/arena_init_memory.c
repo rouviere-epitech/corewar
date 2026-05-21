@@ -9,31 +9,50 @@
 #include "arena/process.h"
 #include "main.h"
 
-static status_t
-load_player_in_memory(arena_t *arena, size_t index, size_t *cursor)
+static size_t wrap_address(int address)
+{
+    int wrapped = address % (int)MEM_SIZE;
+
+    if (wrapped < 0)
+        wrapped += (int)MEM_SIZE;
+    return (size_t)wrapped;
+}
+
+static size_t get_load_address(arena_t *arena, player_t *player, size_t index)
+{
+    if (player->load_address != -1)
+        return wrap_address(player->load_address);
+    return (index * MEM_SIZE) / arena->players->count;
+}
+
+static status_t load_player_in_memory(arena_t *arena, size_t index)
 {
     player_t *player = arena->players->data[index];
-    process_t *process = process_create(player, arena->processes->count);
+    process_t *process = NULL;
+    size_t address = 0;
 
-    if (!player || !player->content || !process)
+    if (!player || !player->content)
+        return ERROR;
+    if (player->header.prog_size > (int)MEM_SIZE)
+        return ERROR;
+    process = process_create(player, arena->processes->count);
+    if (!process)
         return ERROR;
     if (array_push(arena->processes, process) == ERROR) {
         process_destroy(process);
         return ERROR;
     }
-    process_init_memory(arena, process, *cursor);
-    *cursor += player->header.prog_size;
+    address = get_load_address(arena, player, index);
+    process_init_memory(arena, process, address);
     return SUCCESS;
 }
 
 status_t arena_init_memory(arena_t *arena)
 {
-    size_t cursor = 0;
-
-    if (!arena || !arena->players)
+    if (!arena || !arena->players || arena->players->count == 0)
         return ERROR;
     for (size_t i = 0; i < arena->players->count; i++) {
-        if (load_player_in_memory(arena, i, &cursor) == ERROR)
+        if (load_player_in_memory(arena, i) == ERROR)
             return ERROR;
     }
     return SUCCESS;
