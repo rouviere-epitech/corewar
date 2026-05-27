@@ -32,6 +32,8 @@ status_t process_exec_live(arena_t *arena, process_t *proc, instruction_t *inst)
     proc->last_live_cycle = arena->cycle;
     player->last_live_cycle = arena->cycle;
     arena->last_live_player = player;
+    if (arena->visual_enabled)
+        return SUCCESS;
     my_putstr("The player ");
     my_put_nbr(player->number);
     my_putstr("(");

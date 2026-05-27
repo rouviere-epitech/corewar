@@ -91,6 +91,7 @@ bool arena_check_winner(arena_t *arena)
         return false;
     if (!checked_lives || arena->processes->count != 0)
         return false;
-    display_winner(get_winner(arena));
+    if (!arena->visual_enabled)
+        display_winner(get_winner(arena));
     return true;
 }

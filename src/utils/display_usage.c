@@ -16,8 +16,16 @@ static status_t display_usage_with(status_t (*putstr)(const char *))
         return ERROR;
     if (putstr("DESCRIPTION\n") != SUCCESS)
         return ERROR;
+    return SUCCESS;
+}
+
+static status_t display_usage_options(status_t (*putstr)(const char *))
+{
     if (putstr("-dump nbr_cycle dumps the state of the virtual machine after"
             " the nbr_cycle execution\n") != SUCCESS)
+        return ERROR;
+    if (putstr("-visu starts the ncurses visualizer with mouse controls\n")
+        != SUCCESS)
         return ERROR;
     if (putstr("-n prog_number sets the next program's number. By default, t"
             "he first free number in the parameter order\n") != SUCCESS)
@@ -33,10 +41,14 @@ static status_t display_usage_with(status_t (*putstr)(const char *))
 
 status_t display_usage(void)
 {
-    return display_usage_with(my_putstr);
+    if (display_usage_with(my_putstr) != SUCCESS)
+        return ERROR;
+    return display_usage_options(my_putstr);
 }
 
 status_t display_usage_error(void)
 {
-    return display_usage_with(my_putstr_error);
+    if (display_usage_with(my_putstr_error) != SUCCESS)
+        return ERROR;
+    return display_usage_options(my_putstr_error);
 }

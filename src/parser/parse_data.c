@@ -66,10 +66,20 @@ static status_t parse_load_adress(parse_ctx_t *ctx, int *i)
     return SUCCESS;
 }
 
+static status_t parse_visual(parse_ctx_t *ctx, int *i)
+{
+    ctx->arena->visual_enabled = true;
+    *i += 1;
+    return SUCCESS;
+}
+
 static status_t parse_loop(parse_ctx_t *ctx, int *i)
 {
     if (my_strcmp(ctx->av[*i], "-dump") == 0)
         return parse_dump(ctx, i);
+    if (my_strcmp(ctx->av[*i], "-visu") == 0 ||
+        my_strcmp(ctx->av[*i], "--visual") == 0)
+        return parse_visual(ctx, i);
     if (my_strcmp(ctx->av[*i], "-n") == 0)
         return parse_prog_number(ctx, i);
     if (my_strcmp(ctx->av[*i], "-a") == 0)

@@ -16,6 +16,7 @@ static void init_arena_values(arena_t *arena)
     arena->cycle_to_die = CYCLE_TO_DIE;
     arena->live_count = 0;
     arena->checks_since_decrease = 0;
+    arena->visual_enabled = false;
     arena->last_live_player = NULL;
     arena->last_check_cycle = 0;
 }
@@ -25,6 +26,7 @@ static void init_arena_memory(arena_t *arena)
     for (size_t i = 0; i < MEM_SIZE; ++i) {
         arena->memory[i] = 0;
         arena->editing_ids[i] = -1;
+        arena->write_cycles[i] = 0;
     }
 }
 

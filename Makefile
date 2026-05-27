@@ -8,6 +8,7 @@ NAME = corewar
 
 CC = epiclang
 CFLAGS = -W -Wall -Wextra -Iinclude -g3
+LDLIBS = -lncurses
 
 SRC = $(shell find src -type f -name "*.c")
 
@@ -19,7 +20,7 @@ all: $(NAME)
 	$(CC) -c $(CFLAGS) $< -o $@
 
 $(NAME): $(OBJ)
-	$(CC) -o $@ $(OBJ)
+	$(CC) -o $@ $(OBJ) $(LDLIBS)
 
 clean:
 	$(RM) $(OBJ)

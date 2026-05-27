@@ -10,6 +10,8 @@ status_t arena_run(arena_t *arena)
 {
     if (!arena)
         return ERROR;
+    if (arena->visual_enabled)
+        return arena_run_visual(arena);
     while (true) {
         if (arena->dump_cycle != -1
             && arena->cycle == (size_t)arena->dump_cycle) {

@@ -16,7 +16,8 @@ status_t process_init_memory(arena_t *arena, process_t *process, size_t address)
     process->pc = address;
     for (int i = 0; i < player->header.prog_size; i++) {
         arena->memory[address] = player->content[i];
-        arena->editing_ids[address] = process->id;
+        arena->editing_ids[address] = player->number;
+        arena->write_cycles[address] = 0;
         address++;
         address %= MEM_SIZE;
     }
